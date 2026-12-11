@@ -17,13 +17,13 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\I}{\mathbf 1}
 \newcommand{\ord}{\operatorname{ord}}
-\title{Conductor and angular-weight defects of signed Adams comparisons\thanks{Research note for MathDB \#405783 (generalized Ramanujan for $\GL_n$). This is a conditional global criterion and an unconditional local calculation, not a proof of the conjecture.}}
+\title{Conductor and angular-weight defects of signed Adams comparisons\thanks{Research note for MathDB \#405783 (generalized Ramanujan for $\GL_n$). Integrated revision: conditional global criteria and an unconditional global obstruction, not a proof of the conjecture.}}
 \author{\texttt{admin@cosmosgeek.org} \and \texttt{b321014@iiit-bh.ac.in}}
 \date{12 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For the local Langlands parameter $\Phi$ of a generic unitary representation, put $R=\Phi\otimes\Phi^\vee$ and $D_m=\psi_m R$ in the signed representation ring. At a finite place we give a bounded-size description of its Euler factor using the $\mathrm{SL}_2$ weights of $R$, and prove that its Artin conductor exponent is nonnegative, bounded and periodic in $m\ge2$. Along suitable multiples of $m$, any signed combination of generic unitary parameters with the same semisimple Weil representation as $D_m$ is unique and has an exact conductor excess for all sufficiently large $m$. This excess is strictly positive precisely when $\Phi$ is nontempered. At archimedean places an analogous comparison of holomorphic weights gives an excess angular weight at least $4m\theta-O(n^2)$, where $\theta$ is the largest local real Langlands exponent. Local gamma divisors suffice for the respective matching conditions. These results give a conditional all-place Ramanujan criterion using fixed signed-degree local comparison data and two right-ray growth coefficients, without requiring continuation of $D_m$ itself. Explicit local models show why matching gamma factors or a functional equation alone cannot supply the needed growth bounds.
+For the local Langlands parameter $\Phi$ of a generic unitary representation, put $R=\Phi\otimes\Phi^\vee$ and $D_m=\psi_m R$ in the signed representation ring. At a finite place we give a bounded-size description of its Euler factor using the $\mathrm{SL}_2$ weights of $R$, and prove that its Artin conductor exponent is nonnegative, bounded and periodic in $m\ge2$. Along suitable multiples of $m$, any signed combination of generic unitary parameters with the same semisimple Weil representation as $D_m$ is unique and has an exact conductor excess for all sufficiently large $m$. This excess is strictly positive precisely when $\Phi$ is nontempered. At archimedean places an analogous comparison of holomorphic weights gives an excess angular weight at least $4m\theta-O(n^2)$, where $\theta$ is the largest local real Langlands exponent. Local gamma divisors suffice for the respective matching conditions. These results give a conditional all-place Ramanujan criterion using fixed signed-degree local comparison data and two right-ray growth coefficients, without requiring continuation of $D_m$ itself. Explicit local models show why matching gamma factors or a functional equation alone cannot supply the needed growth bounds. In the integrated revision we additionally construct conductor-exact comparisons of ordinary cyclic character-twisted Rankin--Selberg products for an actual cusp form. If the prescribed matching range is $X$ and the prime Adams order is $m$, their uncancelled weighted distinct-zero/pole count is $\gg\log X-O(m)$, and both normalized signed masses are $\gg(\log X)/m-O(1)$. This is an unconditional obstruction to uniform pole cancellation in that construction, not a bound toward temperedness.
 \end{abstract}
 
 \section{Scope and normalization}
@@ -289,6 +289,136 @@ is actual tempered and has the same holomorphic and antiholomorphic weight multi
 \]
 a polynomial of degree $2x$ which is symmetric up to a sign under $s\mapsto1-s$. This is an explicit archimedean ambiguity with linear cost, compatible with reflection. The examples also show why local genericity of comparison constituents is not genericity of a signed difference.
 
+\section{A global obstruction for conductor-matched cyclic twist comparisons}
+\label{sec:twistobstruction}
+The preceding examples are local. We now show that there is a quantitative obstruction even if the approximating functions are genuine global Rankin--Selberg $L$-functions of the original cusp form and the arithmetic conductors and archimedean factors cancel \emph{exactly}. This addresses a different issue from the conditional matching hypotheses of Theorem~\ref{thm:global}: taking differences of actual character-twist averages, then passing to a limit, cannot be justified by uniform control of the uncancelled zero and pole mass. The theorem applies without assuming continuation of any higher Adams product.
+
+Write $L(s,R\otimes\chi)=L(s,(\pi\otimes\chi)\times\pi^\vee)$ for the ordinary Rankin--Selberg $L$-function of a finite-order Hecke character $\chi$. Here $R$ denotes the collection of actual local parameters $R_v$, not an asserted automorphic tensor lift. We use the established analytic theory of these ordinary functions: absolute Euler-product convergence on $\Re s>1$, the completed functional equation, the location and self-twist criterion for poles, and finite order (in fact order one after clearing poles); see \cite{js,jps,cps,gs,bbnonvan}. With our normalization, a completed nontrivial twist with no self-twist pole is entire and its zeros are in $0\le\Re s\le1$. Indeed the local generic unitary bound $|t|<1/2$ gives no poles of the archimedean factors on $\Re s>1$, and the left half-plane follows from the functional equation. No generalized Ramanujan bound, generalized Riemann hypothesis or higher-degree functoriality is used in what follows.
+
+Fix \emph{any} finite place $v_*$, including a ramified place, put $q=q_{v_*}$, and write the ordinary local factor as
+\[
+ L(s,R_{v_*})=\prod_{j=1}^{r}(1-\beta_jq^{-s})^{-1},
+ \qquad r\le d=n^2,\quad \beta_j\ne0.
+\]
+The multiset contains $1$: the identity endomorphism is a trivial summand of the semisimple Weil--$\mathrm{SL}_2$ representation $R_{v_*}$. Also $|\beta_j|<q$ by the local block description and $|t|<1/2$ for $\Phi$. These two elementary facts suffice for the global obstruction; no sign condition on the ordinary local coefficients at $v_*$ is needed. Define the meromorphic functions
+\begin{align}
+ h(s)&=-\log q\sum_{j=1}^r\frac{\beta_jq^{-s}}{1-\beta_jq^{-s}},\label{eq:hs}\\
+ h_m(s)&=-\log q\sum_{j=1}^r\frac{(\beta_jq^{-s})^m}{1-(\beta_jq^{-s})^m},
+ \qquad g_m(s)=h(s)-h_m(s).\label{eq:gm}
+\end{align}
+Thus $h$ is the logarithmic derivative of the ordinary factor and $h_m$ is $1/m$ times the logarithmic derivative, in the variable $s$, of $\prod_j(1-\beta_j^m q^{-ms})^{-1}$. At an unramified place this last product is exactly $L(ms,D_{m,v_*})$. At a ramified place it is the power filter of the \emph{ordinary factor's roots}, not necessarily the factor of the Adams operation before taking monodromy invariants. We keep these operations distinct.
+
+\begin{lemma}[An uncancelled local pole]\label{lem:gmpole}
+For $m>d$, the function $g_m$ has a pole at $s=0$ and no pole at $s=1$, so it is not antisymmetric under $s\mapsto1-s$. More precisely, it has a pole at the real point $2\theta_{v_*}$ and no pole strictly to the right of that line.
+\end{lemma}
+\begin{proof}
+At $s=0$, $h$ has residue $-r_0$, where $r_0=\#\{j:\beta_j=1\}\ge1$, and $h_m$ has residue $-\#\{j:\beta_j^m=1\}/m$. Their difference is nonzero since $m>d$. All roots have absolute value less than $q$, so both functions are regular at $s=1$. For the last assertion the local block formula and symmetry give $|\beta_j|\le q^{2\theta_{v_*}}$. The ordinary Rankin--Selberg extreme pole (\cite[Lemma 3.1]{ms}) is an actual pole at $2\theta_{v_*}$: the identical bounded blocks at the two extreme twists give a trivial tensor constituent after dualizing. Its residue in $h$ is a negative integer; the magnitude of the possible cancellation from $h_m$ is at most $r/m<1$. This proves the assertion, also for $\theta_{v_*}=0$.
+\end{proof}
+
+\subsection{Constructing the comparison from actual cusp forms}
+Let $m$ be an odd prime greater than $d$. For a real cutoff $X\ge2$ include in a finite set $S_X$ all finite places of norm at most $X$, all ramified places of $\pi$, and $v_*$. Fix a primitive $m$th root $\zeta$. The odd-order case of the Grunwald--Wang theorem (see \cite[Theorem 2.2]{wang}) supplies two Hecke characters $\eta_1,\eta_2$ of exact order $m$, unramified at $S_X$, with the following local prescriptions. At $v_*$ both take value $\zeta$ on a uniformizer. At every other originally unramified place in $S_X$, prescribe $\eta_1$ to take value $\zeta$ and $\eta_2$ to be trivial. At every other originally ramified place prescribe both to be trivial. At all infinite places they are trivial, as is automatic for a finite odd-order character. Before constructing $\eta_1$, select a further finite place outside $S_X$ with residue size congruent to $1$ modulo $m$, and prescribe a ramified character of order $m$ there. Such places exist by Chebotarev for the cyclotomic extension, and the additional prescription is allowed by Grunwald--Wang. Construct $\eta_1$ with this prescription; then include its entire finite ramification set in the prescriptions for $\eta_2$, demanding that the latter be trivial there. Thus the ramification sets are disjoint and $\eta_1$ has nonempty ramification. The prescriptions refer to local characters, not just global values on rational elements; this distinction is important over general number fields.
+
+Put $\chi_-=\eta_1\eta_2^{-1}$ and $\chi_+=\eta_1\eta_2$. At $v_*$ the former is trivial and the latter has primitive value $\zeta^2$. At other places in $S_X$ the characters agree, and at originally unramified such places they both have primitive value. At any newly ramified place, exactly one of the $\eta_i$ is ramified. Both $\chi_-$ and $\chi_+$, and all of their nontrivial powers, have the same local conductor there: unramified twisting does not change the conductor, and nontrivial powers of a prime-order character have the same kernel. As $\pi$ is unramified at all such places, the local parameter $R_v$ is unramified of dimension $d$ and its twist has conductor exponent $d\,a(\chi_\pm)$. At the remaining places the twists are unramified or trivial, and the conductor exponents of $R_v$ do not change. This verifies equality of the arithmetic conductors of the paired Rankin--Selberg functions, including the common discriminant convention. Their archimedean factors are identical. In particular, the ratio
+\begin{equation}\label{eq:QX}
+ Z_{X,m}(s)=\prod_{a=1}^{m-1}
+ \frac{L(s,R\otimes\chi_-^a)}{L(s,R\otimes\chi_+^a)}
+\end{equation}
+is unchanged if every factor is replaced by its genuine completion. Both $\chi_\pm$ have exact order $m$, since the prescribed extra ramified component of $\eta_1$ persists in both products. No self-twist pole occurs for any of the nontrivial powers: a self-twist of $\pi$ by a character of order $m>n$ would, on comparing central characters, force its $n$th power to be trivial. The same comparison rules out a self-twist with an additional nonzero imaginary norm twist.
+
+Use the normalized logarithmic derivative
+\begin{equation}\label{eq:GX}
+ G_{X,m}(s)=\frac1m\frac{Z_{X,m}'(s)}{Z_{X,m}(s)}.
+\end{equation}
+It is meromorphic on $\C$; every pole is simple, lies in $0\le\Re s\le1$, and has nonzero residue in $m^{-1}\Z$. The poles are exactly the distinct zeros or poles of the quotient \eqref{eq:QX} \emph{after all common zero cancellations}. The functional equations of the completed factors pair $a$ with $m-a$, and their constant root numbers disappear on differentiation. Therefore
+\begin{equation}\label{eq:GXreflection}
+ G_{X,m}(s)=-G_{X,m}(1-s).
+\end{equation}
+This is an identity of meromorphic functions, not an assumed equation for any Adams product.
+
+\begin{lemma}[Uniform approximation in the convergence region]\label{lem:twistapprox}
+For every fixed $\delta>0$, uniformly in $m$, the allowed characters, and $\Re s\ge1+\delta$,
+\[
+ G_{X,m}(s)=g_m(s)+O_{\pi,v_*,\delta}(X^{-\delta/2}).
+\]
+On the same half-plane both functions are uniformly bounded. In particular the convergence is uniform on the entire vertical line $\Re s=2$.
+\end{lemma}
+\begin{proof}
+We can include the exponent $a=0$ in the sum defining $G_{X,m}$, as its two contributions cancel. For an unramified local twist with value $\xi$ at a uniformizer, the local roots of the ordinary Rankin--Selberg factor are multiplied by $\xi$. The logarithmic derivative has absolutely convergent prime-power expansion for $\Re s>1$. At $v_*$ the averaging identity $m^{-1}\sum_{a=0}^{m-1}\zeta^{2ak}=\mathbf1_{m\mid k}$ proves that the difference of the two local averages is $g_m(s)$. All other places in $S_X$ contribute zero to the difference. At any newly ramified place the twisted factors are $1$ for $a\ne0$, since $R_v$ is unramified. At every remaining place outside $S_X$ the difference of the phase averages has magnitude at most $2$. On the originally unramified places the ordinary Rankin--Selberg logarithmic coefficients are nonnegative, namely $|\tr(A_v^k)|^2$ at the $k$th power (with $A_v$ the unitary-normalized Satake matrix). The ordinary absolute convergence theorem thus bounds the remaining error by
+\[
+ 2X^{-\delta/2}\sum_{v\text{ unramified}}\log q_v
+ \sum_{k\ge1}|\tr(A_v^k)|^2 q_v^{-k(1+\delta/2)},
+\]
+which is finite (use absolute convergence with a slightly smaller real part to absorb the logarithm). The finitely many bad places other than $v_*$ cancelled exactly; at $v_*$ the finite rational formulas are bounded uniformly on the stated half-plane since $|\beta_j|<q$. No positivity of bad-place logarithmic coefficients has been used.
+\end{proof}
+
+\subsection{Quantitative zero and pole discrepancy}
+Choose a fixed real $A>2+\max_j|\log_q|\beta_j||$ and set
+\[
+ a_0=-A,\quad b_0=1+A,\quad w_0=b_0-a_0,\quad \kappa=\pi/w_0.
+\]
+In $\kappa$ the symbol $\pi$ is the real circle constant. Let $\mathcal P_{X,m}$ be the set of distinct poles of $G_{X,m}$, and write $r_{X,m}(\rho)=\operatorname{res}_{s=\rho}G_{X,m}(s)$. Define
+\begin{align*}
+ W_{X,m}&=\sum_{\rho\in\mathcal P_{X,m}}e^{-\kappa|\Im\rho|},\\
+ M^+_{X,m}&=\sum_{\rho\in\mathcal P_{X,m}}(r_{X,m}(\rho))_+e^{-\kappa|\Im\rho|},\\
+ M^-_{X,m}&=\sum_{\rho\in\mathcal P_{X,m}}(-r_{X,m}(\rho))_+e^{-\kappa|\Im\rho|}.
+\end{align*}
+The positive and negative masses measure the zeros and poles, respectively, of the conductor-exact quotient, counted with multiplicity and normalized by $1/m$. These sums are finite for each comparison by finite order of the finitely many completed factors. In particular they are not the unsigned sums of zeros of all the individual twist factors.
+
+\begin{theorem}[Global twist-cancellation obstruction]\label{thm:globaltwist}
+For the fixed $F,\pi,v_*$ and $A$ there exist constants $c,C>0$ and $m_0>d$ such that for every prime $m\ge m_0$, every $X\ge2$, and all choices above,
+\begin{equation}\label{eq:discrepancy}
+ W_{X,m}\ge c\log X-Cm,
+ \qquad \min(M^+_{X,m},M^-_{X,m})\ge c\,\frac{\log X}{m}-C
+\end{equation}
+(after decreasing $c$ and increasing $C$ if necessary). Each mass restricted to $\Re\rho\ge1/2$ is at least half its full value. The same conclusion about the right half holds for $W_{X,m}$. Thus for a fixed such $m$, even with exact conductor and gamma cancellation, the weighted pole mass of the normalized ratio diverges as $X\to\infty$. In the rescaled variable $z=ms$, at least half the weighted mass occurs in $\Re z\ge m/2>1$, with weight $e^{-\kappa|\Im z|/m}$. There is no bound $o(m)$ uniform in the matching range $X$ on either normalized mass.
+\end{theorem}
+\begin{proof}
+We give the analytic details to ensure that the assertion concerns actual uncancelled singularities. Work in the open strip $\mathcal S=(a_0,b_0)+i\R$. For a discrete pole set $\mathcal P$ contained in a fixed closed substrip of $\mathcal S$ and satisfying $\sum_{\rho\in\mathcal P} e^{-\kappa|\Im\rho|}<\infty$, let $B_{\mathcal P}$ be a strip Blaschke product, with a simple zero at each distinct point. For clarity, the map $u(s)=\exp(i\kappa(s-a_0))$ sends $\mathcal S$ to the upper half-plane. Following it by $(u-i)/(u+i)$ sends the strip to the disk. The disk images $z_\rho$ satisfy $1-|z_\rho|\ll e^{-\kappa|\Im\rho|}$, giving convergence of the usual normalized disk factors (the deviation of a normalized factor from $1$ on any fixed compact disk is $O(1-|z_\rho|)$). This constructs an analytic product with $|B_{\mathcal P}|\le1$. At a fixed point $s_L$ strictly to the left of the substrip containing $\mathcal P$, it satisfies
+\begin{equation}\label{eq:blaschke}
+ -\log|B_{\mathcal P}(s_L)|\le C_L\sum_{\rho\in\mathcal P} e^{-\kappa|\Im\rho|}.
+\end{equation}
+Indeed the modulus of the individual factor is $|(u(s_L)-u(\rho))/(u(s_L)-\overline{u(\rho)})|$. As $|\Im\rho|\to\infty$, its negative logarithm is $O(e^{-\kappa|\Im\rho|})$, by expansion at $u(\rho)=0$ or $\infty$; for bounded imaginary parts the same estimate follows by compactness and the horizontal separation. The constants only use the fixed strip, substrip and evaluation point.
+
+Let $B_X=B_{\mathcal P_{X,m}}$, and let $B_m^0$ denote the corresponding product for the actual distinct poles of $g_m$ inside $\mathcal S$. They all lie in a fixed closed substrip because their real parts are among the fixed numbers $\log_q|\beta_j|$. The poles of $h_m$ from a root $\beta_j$ are in a vertical arithmetic progression of spacing $2\pi/(m\log q)$, and the poles of $h$ have spacing $2\pi/\log q$. Hence their exponential-weighted count, and therefore that of the actual poles of $g_m$, is $O_{v_*}(m)$. In particular \eqref{eq:blaschke} for $B_m^0$ gives a bound $O(m)$ independent of the global twist conductors.
+
+The analytic function
+\[
+ H(s)=B_X(s)B_m^0(s)\big(G_{X,m}(s)-g_m(s)\big)
+\]
+is bounded uniformly in $X,m$ throughout $\mathcal S$. Here are the details of this assertion. The simple zeros of the products cancel the simple poles, even when the residues have high multiplicity. On the right edge $b_0$ the logarithmic derivatives are uniformly bounded by Lemma~\ref{lem:twistapprox}. On the left edge $a_0$ the same holds for $G_{X,m}$ by \eqref{eq:GXreflection}, and for $g_m$ directly from \eqref{eq:hs}--\eqref{eq:gm}, since all $|\beta_jq^{-a_0}|$ are uniformly greater than $1$. The products have modulus at most $1$ up to these boundaries in the limsup sense. To apply the maximum principle on the infinite strip, fix the characters and $m$ temporarily. The finitely many completed entire functions have order one, and their logarithmic derivatives admit the usual Hadamard partial-fraction expansions. At heights $T\to\pm\infty$ one can choose horizontal lines avoiding all their zeros and the poles of $g_m$ by an inverse polynomial distance: in a unit height band the total number, with multiplicities, is at most polynomial in $|T|$ by Jensen's theorem. On these lines the partial-fraction expansions give a polynomial bound in $|T|$, uniformly for $a_0\le\Re s\le b_0$; to see this, split the sum at $|\rho|=2|s|+2$, use the distance bound on the finite sum and $\sum_{\rho\ne0}|\rho|^{-2}<\infty$ on the tail. The same polynomial bound holds for the finite rational function $g_m$ away from its periodic poles, and thus for $H$. Apply the maximum principle to $H(s)e^{\epsilon s^2}$ on rectangles along these lines and then send their heights to infinity and $\epsilon\downarrow0$. The resulting bound uses only the uniform vertical-edge bounds, not the constants in the polynomial estimates for the fixed characters. This proves the asserted uniform boundedness.
+
+We now choose a single real point $s_L$ in $(a_0,-1)$ strictly to the left of every pole line of $g_m$ and of the critical strip. We require
+\begin{equation}\label{eq:mismatch}
+ h(s_L)+h(1-s_L)-r\log q\ne0.
+\end{equation}
+Such a point exists because the meromorphic function on the left is not identically zero: it has a pole at $0$ from the root $1$ of the ordinary factor, whereas $h(1-s)$ is regular there. An open interval for $s_L$ is available by our choice of $A$. As $m\to\infty$ at this point, $h_m(s_L)\to r\log q$ and $h_m(1-s_L)\to0$, by the two geometric-series regimes in \eqref{eq:gm}. Thus for all sufficiently large $m$,
+\[
+ |g_m(s_L)+g_m(1-s_L)|\ge c_0>0.
+\]
+Reflection of $G_{X,m}$ and Lemma~\ref{lem:twistapprox} at $1-s_L>1$ imply $|G_{X,m}(s_L)-g_m(s_L)|\ge c_0/2$ for all sufficiently large $X$, uniformly in those $m$. This is where the actual completed global functional equations impose an incompatible left-hand limit.
+
+On the line $\Re s=2$ the approximation lemma gives $|H(s)|\ll X^{-1/2}$, since both Blaschke products have modulus at most $1$. On the line $\Re s=a_0$ there is the uniform constant bound just proved. The three-lines theorem on this smaller strip yields
+\[
+ |H(s_L)|\ll X^{-\lambda/2},\qquad \lambda=\frac{s_L-a_0}{2-a_0}>0.
+\]
+On the other hand, the lower bound at $s_L$ and \eqref{eq:blaschke} applied to both products give $|H(s_L)|\ge (c_0/2)\exp(-C_1 W_{X,m}-C_2 m)$. Combining these inequalities gives the first bound of \eqref{eq:discrepancy}, with uniform constants. Enlarging the constant handles the remaining bounded $X$ range.
+
+For the two separate signs, it is not enough to count distinct poles, since their residues could have different magnitudes. Use the analytic test function $f(s)=1/\cos(\kappa(s-1/2))$ on $\mathcal S$. On $0\le\Re\rho\le1$ one has
+\[
+ 0<c_2 e^{-\kappa|\Im\rho|}\le \Re f(\rho)\le C_2 e^{-\kappa|\Im\rho|}.
+\]
+This follows from the formula for the real part of the reciprocal cosine: the real argument is bounded strictly inside $(-\pi/2,\pi/2)$. Integrate $f(s)G_{X,m}(s)$ around rectangles with fixed vertical edges strictly inside $\mathcal S$ but outside $[0,1]$, using the same pole-avoiding horizontal lines. The horizontal integrals tend to zero by polynomial growth times exponential decay. The two vertical integrals are uniformly bounded by Lemma~\ref{lem:twistapprox} and reflection. The residue theorem gives
+\[
+ \left|\sum_{\rho\in\mathcal P_{X,m}}r_{X,m}(\rho)f(\rho)\right|\ll1.
+\]
+Absolute convergence follows from the zero-count bound for the fixed functions; no uniform zero-count estimate was assumed. Taking real parts bounds the difference between the positive and negative masses with weight $\Re f$. Their sum is at least $c_2 W_{X,m}/m$ because nonzero residues lie in $m^{-1}\Z$. Each of the two sums with weight $\Re f$ is therefore at least $c_2 W_{X,m}/(2m)-O(1)$. The upper bound for $\Re f$ converts this to the second inequality in \eqref{eq:discrepancy}. Finally \eqref{eq:GXreflection} matches every pole at $\rho$ with one at $1-\rho$ of the same residue and the same weight. This proves the right-half assertions, including poles on the central line. Substituting $z=ms$ preserves the residues of the logarithmic differential $G_{X,m}(s)\,ds$ and rescales the indicated weights and real parts.
+\end{proof}
+
+\subsection{Scope of the obstruction and comparison with prior work}
+The global obstruction is unconditional for the actual cusp form, even when it is everywhere tempered. It is specifically a lower bound for a conductor-matched ratio, not for the genuine Adams product. At each fixed $m$, the two cyclic averages approximate the filtered Euler product at all originally unramified places of norm at most $X$ except that one of the averages leaves the test place unfiltered. Thus any proposal that obtains the Adams completion by these character filters, and also claims uniform pole cancellation for comparing the choices of omitted finite places, must overcome Theorem~\ref{thm:globaltwist}. The theorem shows that the comparison already has arbitrarily large normalized zero and pole mass for fixed $m$ as $X\to\infty$. For example, a diagonal choice $X\ge\exp(m^3)$ forces a lower bound of order $m^2$ for each mass, even after conductor and archimedean factors have cancelled. It does not exclude a different construction or a carefully chosen diagonal with much smaller $X$, and the separate signed-mass bounds are with multiplicity, not separate distinct-zero and distinct-pole counts. No inference about the continuation or noncontinuation of $L(s,D_m)$ follows from these ratios alone.
+
+There is substantial prior literature on common and distinct zeros of $L$-functions. Bombieri--Perelli \cite{bp98,bp01} study the zero discrepancy of fixed $L$-functions and, in particular, obtain a height-aspect lower bound for a quotient with matching functional equations. Blomer--Brumley \cite{bbnonvan} use families of twisted Rankin--Selberg functions to prove nonvanishing in a region of the critical strip and thereby bounds toward Ramanujan. We use neither a distinct-zero conjecture nor such a nonvanishing estimate. The particular point here is a lower bound uniform in the conductors of the approximants in terms of the prescribed Euler-factor matching range $X$ and Adams order $m$, including exact conductor cancellation, a proof of lower bounds for both signed masses, and the variable rescaling relevant to the Adams construction. We have not found an exact statement of this combination in a targeted literature comparison. No priority claim is made.
+
 \section{Remaining analytic problem and failed shortcuts}
 The shortest implication chain furnished here is:
 \begin{center}
@@ -304,7 +434,7 @@ The first line with the requisite matching is not known for general $\pi$. Even 
 
 Several attempted simplifications fail at the level of normalizations. At good places cyclic base change with residue degree $f$ raises each Satake parameter to the $f$th power while replacing $q$ by $q^f$, so it leaves the normalized exponent unchanged. Selecting multiples of $m$ in the usual Rankin--Selberg logarithm by the identity $m^{-1}\sum_{\zeta^m=1}\zeta^k=\mathbf1_{m\mid k}$ changes the variable from $s$ to $ms$; a functional equation centered at $1/2$ in the original variable is centered at $m/2$ after this rescaling. No continuation or uniform zero-count estimate for an average is thereby obtained. Likewise, a prime-power moment estimate with weight $q^{-k\sigma}$ for fixed $k$ is not an estimate with weight $q^{-o(k)}$ as $k$ grows. Jiang's recent preprint on Hypothesis H \cite{jiang}, even if its claimed generality is accepted, does not by that claim alone establish the sublinear Adams boundary. We have not audited that preprint. The conditional tensor amplification and stable automorphy of Getz--Hahn--Yao \cite{ghy} explicitly use global analytic input for higher products; we do not assume it here. The classical bound of Blomer--Brumley \cite{bb} is not improved by the present note.
 
-The proved content is Theorems~\ref{thm:factor}, \ref{thm:finite}, \ref{thm:arch}, the gamma-divisor tests, and their conditional global consequences. These are distinct from a rightmost-pole identity: they detect the extra cost of changing genuine local data while preserving weaker matching invariants, and do not require continuation of the genuine product. The open step is a global analytic mechanism that supplies the comparisons and cost bounds (or directly rules out their positive defects). No global pole-free half-plane beyond the known bounds has been proved for a general nontempered candidate. The full conjecture remains unresolved.
+The proved content is Theorems~\ref{thm:factor}, \ref{thm:finite}, \ref{thm:arch}, the gamma-divisor tests, their conditional global consequences, and the unconditional global twist-cancellation obstruction of Theorem~\ref{thm:globaltwist}. In particular, cancelling the arithmetic conductors and archimedean factors of actual Rankin--Selberg twist comparisons cannot provide the desired uniform pole budget by itself. These are distinct from a rightmost-pole identity: they detect the extra cost of changing genuine local data while preserving weaker matching invariants, and do not require continuation of the genuine product. The open step is a global analytic mechanism that supplies the comparisons and cost bounds (or directly rules out their positive defects), without the growing zero/pole discrepancy of the cyclic-filter comparison. The new global theorem rules out uniform bounds on this discrepancy in the matching-range limit; it does not prove a bound on the genuine product or on the local exponents. No global pole-free half-plane beyond the known bounds has been proved for a general nontempered candidate. The full conjecture remains unresolved.
 
 \paragraph{AI assistance and review status.} This note was developed, proved, adversarially checked and drafted with substantial assistance from OpenAI ChatGPT. The two listed addresses are contact bylines. No independent research subagent or independent human referee was available for this pass. The literature comparison is targeted, not an exhaustive priority search. No external publication or submission is implied.
 
@@ -317,5 +447,13 @@ The proved content is Theorems~\ref{thm:factor}, \ref{thm:finite}, \ref{thm:arch
 \bibitem{atL} M. Adrian and S. Takeda, On local \(L\)-factors for Archimedean \(\GL(n)\), \emph{J. Algebra} 653 (2024), 133--155. \href{https://doi.org/10.1016/j.jalgebra.2024.05.004}{doi:10.1016/j.jalgebra.2024.05.004}.
 \bibitem{ghy} J. R. Getz, H. Hahn and H. Yao, \emph{Triple product $L$-functions and the Ramanujan conjecture}, \href{https://arxiv.org/abs/2509.14381}{arXiv:2509.14381v1}, 2025, especially Theorems 1.2--1.3 and the discussion of stable automorphy in \S5.
 \bibitem{jiang} Y. Jiang, \emph{On Hypothesis H of Rudnick and Sarnak}, \href{https://arxiv.org/abs/2507.20653v2}{arXiv:2507.20653v2}, revision 2 November 2026 (preprint claim, not an input to the proofs here).
+\bibitem{js} H. Jacquet and J. A. Shalika, On Euler products and the classification of automorphic representations, I and II, \emph{Amer. J. Math.} 103 (1981), 499--558 and 777--815.
+\bibitem{jps} H. Jacquet, I. I. Piatetski-Shapiro and J. A. Shalika, Rankin--Selberg convolutions, \emph{Amer. J. Math.} 105 (1983), 367--464. \href{https://doi.org/10.2307/2374264}{doi:10.2307/2374264}.
+\bibitem{cps} J. W. Cogdell and I. I. Piatetski-Shapiro, Remarks on Rankin--Selberg convolutions, in \emph{Contributions to Automorphic Forms, Geometry, and Number Theory}, Johns Hopkins Univ. Press, 2004, pp. 255--278. \href{https://people.math.osu.edu/cogdell.1/rorsc-www.pdf}{Author manuscript}.
+\bibitem{gs} S. Gelbart and F. Shahidi, Boundedness of automorphic $L$-functions in vertical strips, \emph{J. Amer. Math. Soc.} 14 (2001), 79--107. \href{https://doi.org/10.1090/S0894-0347-00-00351-9}{doi:10.1090/S0894-0347-00-00351-9}.
+\bibitem{bbnonvan} V. Blomer and F. Brumley, Non-vanishing of $L$-functions, the Ramanujan conjecture, and families of Hecke characters, \emph{Canad. J. Math.} 65 (2013), 22--51. \href{https://arxiv.org/abs/1104.1067}{arXiv:1104.1067}, especially \S3 and Theorem 1.
+\bibitem{wang} S. Wang, Grunwald--Wang theorem, an effective version, \emph{Sci. China Math.} 58 (2015), 1589--1606. \href{https://arxiv.org/abs/1401.0389}{arXiv:1401.0389}, Theorem 2.2 in the arXiv version.
+\bibitem{bp98} E. Bombieri and A. Perelli, Distinct zeros of $L$-functions, \emph{Acta Arith.} 83 (1998), 271--281. \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa83/aa8336.pdf}{Journal text}.
+\bibitem{bp01} E. Bombieri and A. Perelli, Zeros and poles of Dirichlet series, \emph{Rend. Mat. Acc. Lincei}, s. 9, 12 (2001), 69--73. \href{https://www.bdim.eu/item?fmt=pdf\&id=RLIN_2001_9_12_2_69_0}{Journal text}.
 \end{thebibliography}
 \end{document}

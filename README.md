@@ -2,9 +2,9 @@
 
 ## Conductor defects for virtual Adams operations
 
-[Read the paper (PDF, 11 pages)](ramanujan-adams-conductor-defects.pdf) · [LaTeX source](ramanujan-adams-conductor-defects.tex)
+[Read the paper (PDF, 18 pages)](ramanujan-adams-conductor-defects.pdf) · [LaTeX source](ramanujan-adams-conductor-defects.tex)
 
-The local calculation tests for nontemperedness using conductor and archimedean data. The global comparison theorem needed to turn this into a proof remains open.
+The local calculation tests for nontemperedness using conductor and archimedean data. The revised paper shows how conductor-matched cyclic twists can still have different zero and pole counts. A global estimate forcing temperedness remains open.
 
 ## First working paper
 
