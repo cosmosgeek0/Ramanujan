@@ -1,9 +1,17 @@
 # Ramanujan
 
+## Conductor defects for virtual Adams operations
+
+[Read the paper (PDF, 11 pages)](ramanujan-adams-conductor-defects.pdf) · [LaTeX source](ramanujan-adams-conductor-defects.tex)
+
+The local calculation tests for nontemperedness using conductor and archimedean data. The global comparison theorem needed to turn this into a proof remains open.
+
+## First working paper
+
 [Read the working paper (PDF, 12 pages)](ramanujan-adams-poles.pdf) · [LaTeX source](ramanujan-adams-poles.tex)
 
 The paper studies the extreme poles of local factors formed with Adams operations. Its global criterion identifies an analytic bound still required to prove temperedness.
 
-This is a partial result. The general conjecture remains unresolved by this work. The paper was developed with substantial AI assistance and has not undergone independent peer review. No priority claim is made.
+These are partial results. The general conjecture remains unresolved by this work. The papers were developed with substantial AI assistance and have not undergone independent peer review. No priority claim is made.
 
 Correspondence · admin@cosmosgeek.org · b321014@iiit-bh.ac.in

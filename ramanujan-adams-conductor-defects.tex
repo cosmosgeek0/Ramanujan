@@ -1,0 +1,321 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\ssW}{\operatorname{ss}_W}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Conductor and angular-weight defects of signed Adams comparisons\thanks{Research note for MathDB \#405783 (generalized Ramanujan for $\GL_n$). This is a conditional global criterion and an unconditional local calculation, not a proof of the conjecture.}}
+\author{\texttt{admin@cosmosgeek.org} \and \texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the local Langlands parameter $\Phi$ of a generic unitary representation, put $R=\Phi\otimes\Phi^\vee$ and $D_m=\psi_m R$ in the signed representation ring. At a finite place we give a bounded-size description of its Euler factor using the $\mathrm{SL}_2$ weights of $R$, and prove that its Artin conductor exponent is nonnegative, bounded and periodic in $m\ge2$. Along suitable multiples of $m$, any signed combination of generic unitary parameters with the same semisimple Weil representation as $D_m$ is unique and has an exact conductor excess for all sufficiently large $m$. This excess is strictly positive precisely when $\Phi$ is nontempered. At archimedean places an analogous comparison of holomorphic weights gives an excess angular weight at least $4m\theta-O(n^2)$, where $\theta$ is the largest local real Langlands exponent. Local gamma divisors suffice for the respective matching conditions. These results give a conditional all-place Ramanujan criterion using fixed signed-degree local comparison data and two right-ray growth coefficients, without requiring continuation of $D_m$ itself. Explicit local models show why matching gamma factors or a functional equation alone cannot supply the needed growth bounds.
+\end{abstract}
+
+\section{Scope and normalization}
+Let $F$ be a number field, $\pi$ a unitary cuspidal representation of $\GL_n(\mathbb A_F)$, $n\ge2$, and $\Phi_v$ its local Langlands parameter. We use normalized induction and local factors in the unitary normalization. At a finite place with residue size $q$, $\nu(\mathrm{Fr})=q^{-1}$ for geometric Frobenius. The Weil--Deligne parameter is written on $W_{F_v}\times\mathrm{SL}_2(\C)$ with algebraic $\mathrm{SL}_2$ action. The representation $\Sp_j$ is the $j$-dimensional irreducible of $\mathrm{SL}_2$; $\Sp_0=0$. Thus
+\begin{equation}\label{eq:standard}
+ L(s,\rho\boxtimes\Sp_j)=L(s+(j-1)/2,\rho),\qquad
+ \ssW(\rho\boxtimes\Sp_j)=\bigoplus_{b=0}^{j-1}\nu^{(j-1)/2-b}\rho.
+\end{equation}
+Here $\ssW$ is the semisimple Weil representation of the Weil--Deligne pair, \emph{including} the monodromy weight shifts, not the restriction to the first factor of $W\times\mathrm{SL}_2$. At infinity we write $\nu_{\C}(z)=z\bar z$ and $\nu_{\R}(x)=|x|$ in the corresponding Weil normalization. In particular $\nu_\R$ restricts to $\nu_\C$ on $W_\C$.
+
+We use the following standard local input: a generic unitary parameter is a direct sum of bounded tempered blocks twisted by real powers $\nu^t$, with $|t|<1/2$, and the blocks at $t$ and $-t$ agree. This follows from the generic unitary classification (see \cite{tadic,ms,bb}; unitarity identifies a parameter with its conjugate dual, giving the stated symmetry by uniqueness of Langlands data). At a finite place a bounded block is a bounded irreducible Weil representation tensored with $\Sp_j$, and at infinity it is a bounded irreducible Weil representation. Local components of a cuspidal $\GL_n$ representation are generic. Put $\theta_v=\max|t|$ in these data. Temperedness is $\theta_v=0$; no algebraicity of $\pi$ is assumed.
+
+All virtual representations in this paper are finite signed sums in the Grothendieck group of the indicated semisimple parameter category. Local $L$ and epsilon factors extend multiplicatively, and conductor exponents extend additively. For an actual representation $V$, the Adams operation $\psi_m V$ is the signed representation with character $g\mapsto\tr V(g^m)$; it exists by the Newton identities in exterior powers, is additive and multiplicative on the ring, and commutes with restriction and duality. Set
+\[
+ R_v=\Phi_v\otimes\Phi_v^\vee,\qquad D_{m,v}=\psi_m R_v,\qquad d=n^2.
+\]
+Its signed dimension is $d$, not its unsigned dimension. We usually suppress $v$. At an unramified place with normalized Satake matrix $A_v$, the logarithm of the factor of $D_m$ is
+\[
+ \sum_{k\ge1}\frac{|\tr(A_v^{mk})|^2}{kq_v^{ks}}
+\]
+in its domain of absolute convergence. The conjugate-dual symmetry of a unitary parameter is needed here. The known ordinary Rankin--Selberg extreme-pole argument is due to M\"uller--Speh \cite[Lemma 3.1]{ms}; conditional tensor-power amplification is developed by Getz--Hahn--Yao \cite{ghy}. Our question is different: can signed comparisons, even if they need not preserve monodromy or full archimedean data, force Ramanujan by controlling local costs? We make no priority claim. The global hypotheses below are not known.
+
+\section{Finite-place Euler factors and periodic conductors}
+Write the restriction of the actual $R$ to $W\times\{\operatorname{diag}(z,z^{-1})\}$ as
+\[
+ \sum_{\ell\in\Z}V_\ell z^\ell,
+ \qquad V_{-\ell}\simeq V_\ell,\qquad d_\ell=\dim V_\ell.
+\]
+Only finitely many terms occur and $d=d_0+2\sum_{\ell>0}d_\ell$. The $V_\ell$ are actual semisimple Weil representations, not necessarily bounded.
+\begin{theorem}\label{thm:factor}
+For every $m\ge2$,
+\begin{align}
+ D_m&=\psi_m V_0\boxtimes\Sp_1+
+ \sum_{\ell>0}\psi_m V_\ell\boxtimes(\Sp_{m\ell+1}-\Sp_{m\ell-1}),\label{eq:adams}\\
+ L(s,D_m)&=L(s,\psi_m V_0)
+ \prod_{\ell>0}\frac{L(s+m\ell/2,\psi_m V_\ell)}{L(s+m\ell/2-1,\psi_m V_\ell)},\label{eq:lratio}\\
+ a(D_m)&=a(\psi_m V_0)+2\sum_{\ell>0}\left(a(\psi_m V_\ell)+\dim(\psi_m V_\ell)^I\right).\label{eq:aconductor}
+\end{align}
+The signed conductor exponent $a(D_m)$ is nonnegative and periodic in $m\ge2$, with period dividing the exponent of the finite image of inertia on $R$. There is an integer $M\ge1$ such that for multiples $m\ge2$ of $M$, every $\psi_m V_\ell$ is an actual unramified Weil representation with Frobenius eigenvalues the $m$th powers of those of $V_\ell$. For those $m$,
+\begin{equation}\label{eq:inertiakill}
+ a(D_m)=d-d_0.
+\end{equation}
+In \eqref{eq:lratio} the total number of linear factors before cancellation is at most $d$ for those multiples. The signed degree of the resulting reciprocal polynomial quotient (denominator degree minus numerator degree) is $d_0$.
+\end{theorem}
+\begin{proof}
+The restriction map to the diagonal torus is injective on the algebraic $\mathrm{SL}_2$ representation ring, also with Weil representation coefficients, by the highest-weight basis. For $h\ge2$, the character of $\Sp_{h+1}-\Sp_{h-1}$ on the torus is $z^h+z^{-h}$. Applying the Adams character identity proves \eqref{eq:adams}; \eqref{eq:standard} gives \eqref{eq:lratio}.
+
+Deligne's conductor formula \cite{deligne} gives
+\[
+ a(\rho\boxtimes\Sp_j)=j a(\rho)+(j-1)\dim\rho^I
+\]
+for an actual Weil representation $\rho$ and hence for signed ones. Subtraction gives \eqref{eq:aconductor}. For each ramification subgroup $J\subseteq I$, the signed invariant dimension of $\psi_m V_\ell$ is the average of $\tr V_\ell(h^m)$ over its finite image. This is periodic modulo the exponent of the inertia image. It is real and at most $d_\ell$, since each $h^m$ has finite order. Consequently all codimensions appearing in the Artin and Swan conductor formula are nonnegative. Moreover $a(\psi_m V_\ell)+\dim(\psi_m V_\ell)^I=d_\ell+\operatorname{Sw}(\psi_m V_\ell)$ is nonnegative. This proves the nonnegativity and periodicity assertions, even though an individual signed invariant dimension can be negative.
+
+For the last claim let $H$ be the finite inertia image on $R|_W$ and $B$ the Frobenius operator. Conjugation by $B$ on $H$ has finite order $e$. For an image element $hB^k$ ($h\in H$, $k\in\Z$), $(hB^k)^e=h'B^{ke}$ with $h'\in H$, and $B^{ke}$ centralizes $H$. If $M=e\exp(H)$ and $M\mid m$, it follows that $(hB^k)^m=B^{km}$. The character of $\psi_m V_\ell$ is therefore the character of the unramified representation whose Frobenius eigenvalues are the $m$th powers of those of $V_\ell$. Equality of characters identifies the classes of semisimple representations (the usual trace characterization of a semisimple finite-dimensional representation in characteristic zero). Frobenius semisimplicity is part of the parameter convention. Substitution into \eqref{eq:aconductor} gives \eqref{eq:inertiakill}. The factor count follows from \eqref{eq:lratio}, since $\dim\psi_m V_\ell=d_\ell$. This does not kill the monodromy term in \eqref{eq:adams}.
+\end{proof}
+\begin{corollary}\label{cor:bounded}
+For the global $\pi$, the arithmetic conductor $Q(D_m)=\prod_{v<\infty}q_v^{a(D_{m,v})}$ is uniformly bounded in $m\ge2$. One common $M$ works in Theorem~\ref{thm:factor} at every finite place.
+\end{corollary}
+\begin{proof}
+At all but finitely many places $R$ is unramified with trivial monodromy and the conductor vanishes. At the remaining places apply periodicity and take a common multiple of the local integers $M$. Any convention inserting the field discriminant with the signed degree gives the same conductor ratios used below.
+\end{proof}
+
+\section{The unique finite-place unitary envelope}
+For each bounded irreducible Weil representation $\rho$ define the following generators of a subgroup $\mathcal U$ of the signed parameter ring:
+\begin{align*}
+ C_{\rho,j,0}&=\rho\boxtimes\Sp_j,\quad j\ge1,\\
+ C_{\rho,j,t}&=(\nu^t\rho+\nu^{-t}\rho)\boxtimes\Sp_j,\quad j\ge1,\quad 0<t<1/2.
+\end{align*}
+Set $C_{\rho,0,0}=0$. Every signed combination of generic unitary local parameters belongs to $\mathcal U$. We only use inclusion in this group, not a converse realization assertion.
+\begin{lemma}\label{lem:inject}
+The map $\ssW$ is injective on $\mathcal U$. Every actual unramified semisimple Weil representation whose summands are symmetric under $\nu^x\rho\leftrightarrow\nu^{-x}\rho$ (same bounded unramified character $\rho$) has a unique preimage in $\mathcal U$.
+\end{lemma}
+\begin{proof}
+A semisimple irreducible Weil constituent is uniquely a real norm twist of a bounded irreducible Weil representation whenever it has such a presentation. In a nonzero finite linear combination of generators for fixed $\rho$, the largest exponent $x=(j-1)/2+t$ of a generator is distinct for each pair $(j,t)$ because the half-open intervals $[(j-1)/2,j/2)$ are disjoint. Its coefficient cannot be canceled by a generator with smaller largest exponent. This proves injectivity after collecting terms by $\rho$.
+
+For existence the zero slope constituent $\rho$ lifts to $C_{\rho,1,0}$. A pair $\nu^x\rho+\nu^{-x}\rho$, $x>0$, has the following explicit preimage. Put $j=\lfloor2x\rfloor+1$ and $t=x-(j-1)/2$. If $j=1$, use $C_{\rho,1,t}$. If $j\ge2$ and $t=0$, use $C_{\rho,j,0}-C_{\rho,j-2,0}$. If $j\ge2$ and $t>0$, use
+\[
+ C_{\rho,j,t}-C_{\rho,j-1,1/2-t}.
+\]
+Formula \eqref{eq:standard} shows in each case that the interior weights cancel, leaving precisely the two endpoints. Sum over the signed pairs, here with their actual nonnegative multiplicities. Injectivity proves uniqueness.
+\end{proof}
+\begin{lemma}\label{lem:pair}
+For $\rho$ unramified, the conductor of the envelope of a pair $\nu^{\pm x}\rho$ is $0$ if $0<x<1/2$, $1$ if $x=1/2$, and $2$ if $x>1/2$. The envelope of $\rho$ has conductor $0$.
+\end{lemma}
+\begin{proof}
+Use $a(\rho\boxtimes\Sp_j)=j-1$ in the formulas of Lemma~\ref{lem:inject}. At $x=1/2$ the shorter term is $\Sp_0=0$; at $x>1/2$ it is either a positive-length string or a pair of positive-length strings. For $t>0$ and $j\ge2$ the difference is $2(j-1)-2(j-2)=2$.
+\end{proof}
+
+For multiples $m$ in Theorem~\ref{thm:factor}, $\ssW(D_m)$ is an actual unramified representation. Indeed $\ssW$ is restriction along the Weil--Deligne weight embedding, and commutes with Adams operations. Equivalently the weight decomposition in Theorem~\ref{thm:factor} gives its Frobenius eigenvalues. The symmetry needed in Lemma~\ref{lem:inject} follows from the $\pm t$ symmetry of $\Phi$ and its dual and from the symmetry of each $\mathrm{SL}_2$ string. In particular raising the eigenvalues to their $m$th powers preserves the symmetry. Denote the unique envelope of $\ssW(D_m)$ in $\mathcal U$ by $U_m$. Let $z_0$ be the number, counted with multiplicities, of zero real exponents in the actual semisimple Weil parameter $\ssW(R)$, before applying Adams operations. Its definition uses bounded irreducible Weil constituents, not the imaginary parts of individual Frobenius eigenvalues. Bounded constituents have unit-modulus Frobenius eigenvalues. The inertia-killing multiples leave exactly $z_0$ unit-modulus eigenvalues, with multiplicity.
+
+\begin{theorem}[Exact finite-place defect]\label{thm:finite}
+For all sufficiently large multiples $m$ of the local integer $M$,
+\begin{equation}\label{eq:defect}
+ a(U_m)=d-z_0,\qquad a(U_m)-a(D_m)=d_0-z_0\ge0.
+\end{equation}
+The last difference is zero if and only if $\Phi$ is tempered. At an originally unramified place, $a(U_m)-a(D_m)\ge0$ for every $m\ge2$, without any large-$m$ condition.
+\end{theorem}
+\begin{proof}
+All nonzero exponents of the fixed $\ssW(R)$ have absolute value bounded below by a positive constant if any exist. Thus after multiplication by large $m$ every nonzero pair has $x>1/2$. Lemma~\ref{lem:pair} gives $a(U_m)=d-z_0$ and Theorem~\ref{thm:factor} gives the difference in \eqref{eq:defect}. At an unramified place the conductor of $D_m$ is always zero, and Lemma~\ref{lem:pair} is nonnegative for every pair. It remains to prove the claimed strictness, where collisions of weights must be addressed.
+
+Decompose $\Phi$ by integral $\mathrm{SL}_2$ torus weight $\ell$ and real twist $t$. Let $n_{\ell,t}$ be the dimension in this bidegree, including all bounded Weil types. The $n_{\ell,t}$ are nonnegative integers with finite support, $n_{\ell,t}=n_{\ell,-t}$, and $|t|<1/2$. Since $R=\Phi\otimes\Phi^\vee$,
+\begin{equation}\label{eq:energies}
+ d_0=\sum_\ell\left(\sum_t n_{\ell,t}\right)^2,
+ \qquad z_0=\sum_{y\in\R}\left(\sum_{\ell/2+t=y}n_{\ell,t}\right)^2.
+\end{equation}
+The bounded Weil types do not alter real exponents under tensor product. Thus these are genuine dimension formulas, regardless of coincidences of those types.
+
+We show that the second energy is no larger than the first, strictly smaller if any $t\ne0$ occurs. Scale the location $y$ by $2$, so shifts are $u=2t\in(-1,1)$. Group shifts by their residue modulo $\Z$ up to sign. Distinct groups have disjoint shifted supports and their squared energies add on the right of \eqref{eq:energies}. The energy on the left is at least the sum of the groups' unshifted energies because all coefficients are nonnegative. The zero-residue group contains just $u=0$ and its energy is unchanged.
+
+For a group represented by $0<r<1/2$, the only possible shifts are $\pm r,\pm(1-r)$. Write $a_\ell=n_{\ell,r/2}$ and $b_\ell=n_{\ell,(1-r)/2}$, taking missing terms as zero. The unshifted mass is $2a+2b$. The shifted mass on the two disjoint cosets is $a+Sb$ and $a+S^{-1}b$, where $(Sb)_\ell=b_{\ell+1}$. In the finite-support sequence space,
+\begin{align*}
+ \|a+Sb\|_2^2+\|a+S^{-1}b\|_2^2
+ &\le4(\|a\|_2^2+\|b\|_2^2)\\
+ &\le \|2a+2b\|_2^2.
+\end{align*}
+Equality in the first inequality requires $a=Sb=S^{-1}b$ by the parallelogram identity. A finite-support sequence fixed by $S^2$ is zero. Hence the inequality is strict for any nonempty such group. For the residue $r=1/2$, the only shifts are $\pm1/2$ with equal sequence $a$. Its shifted energy is $\|a+Sa\|_2^2\le4\|a\|_2^2$, strictly unless $a=Sa$, which again forces $a=0$. This treats all collisions, including shifts differing by an integer. Therefore $z_0\le d_0$ with equality exactly when only $t=0$ occurs. The latter is temperedness.
+\end{proof}
+\begin{remark}
+The bounded inertia and conductor identities alone hold for arbitrary Frobenius-semisimple parameters. The strict inequality in Theorem~\ref{thm:finite} is specific to the symmetric exponents in the generic unitary range $|t|<1/2$. The assertion is about a signed envelope, so no positivity of its irreducible multiplicities has been assumed.
+\end{remark}
+
+\section{An archimedean defect}
+For a complex place, write an irreducible Weil character as $\chi_k\nu_\C^{t+iu}$, where $k\in\Z$, $t,u\in\R$ and $\chi_k(z)=(z/|z|)^k$. For a real place restrict to $W_\C$ first; each irreducible of $W_\R$ restricts to one or two such characters. Boundedness is $t=0$. For any virtual archimedean parameter $V$, use the signed multiset $\mathcal H(V)$ of the complex numbers $h=t+k/2+iu$ on this restriction, and put
+\[
+ J(V)=\sum_{h\in\mathcal H(V)}|\Re h|,
+ \qquad W(V)=\sum_{(k,t,u)}|k|/2.
+\]
+All sums include signed multiplicities; in particular $W$ is additive on virtual representations. It is an angular weight, not a finite conductor exponent. On restriction $D_m$ is actual and obtained by scaling all the triples $(k,t,u)$ of $R$ by $m$. Therefore $\mathcal H(D_m)=m\mathcal H(R)$ and $W(D_m)=mW(R)$.
+
+Let $\mathcal U_\infty$ be the group generated by generic unitary archimedean parameters. Its members have the paired-exponent property in the signed sense, with $|t|<1/2$. Define the even real function
+\[
+ \delta(x)=\begin{cases}
+ 0,& |x|\in\Z+1/2,\\
+ |x|-\lfloor |x|+1/2\rfloor,&\text{otherwise}.
+ \end{cases}
+\]
+In particular $|\delta(x)|\le1/2$.
+\begin{theorem}[Archimedean weight defect]\label{thm:arch}
+If $U_m\in\mathcal U_\infty$ has $\mathcal H(U_m)=\mathcal H(D_m)$ as signed multisets, then
+\begin{equation}\label{eq:archdef}
+ W(U_m)-W(D_m)=m\big(J(R)-W(R)\big)
+ -\sum_{h\in\mathcal H(R)}\delta(m\Re h).
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:archlower}
+ J(R)-W(R)=\sum_{(k,t,u)\text{ in }R|_{W_\C}} (|t|-|k|/2)_+\ge4\theta,
+ \qquad W(U_m)-W(D_m)\ge4m\theta-d/2.
+\end{equation}
+When $\Phi$ is tempered the difference in \eqref{eq:archdef} is exactly zero.
+\end{theorem}
+\begin{proof}
+For a generic unitary parameter, $k=0$ contributes $|t|=\delta(t)$ to $J-W$ since $|t|<1/2$. For $k\ne0$, the two values at $t$ and $-t$ have absolute real parts summing to $|k|$, and their nearest-integer rounding errors cancel. At $t=0$, $k/2$ is an integer or half-integer and $\delta(k/2)=0$. Consequently
+\[
+ J(U)-W(U)=\sum_{h\in\mathcal H(U)}\delta(\Re h)
+\]
+for any $U\in\mathcal U_\infty$, by signed linearity. Substitute $\mathcal H(U_m)=m\mathcal H(R)$ to get \eqref{eq:archdef}.
+
+For the actual $R$, without using the generic bound on its own exponents, the identity $\big(|a+b|+|a-b|\big)/2=\max(|a|,|b|)$ applied to its symmetric pairs proves the equality in \eqref{eq:archlower}. When $\theta>0$, choose a restricted bounded character from a block of $\Phi$ at $+\theta$; the identical bounded character occurs at $-\theta$. The two quotients of these characters occur in $R$ with angular weight $0$, imaginary exponent $0$ and real exponents $\pm2\theta$. Their contribution is $4\theta$; all remaining contributions are nonnegative. There are $d$ terms in the actual restricted $R$, so the rounding sum is at most $d/2$. If $\theta=0$, all exponents in $R$ have $t=0$ and each $m\Re h$ is an integer or half-integer, so both terms of \eqref{eq:archdef} vanish.
+\end{proof}
+\begin{remark}
+It is essential to use signed \emph{multiset} equality rather than equality of sums of holomorphic weights. The latter loses the absolute values and rounding data in the proof. Neither the real-place sign character nor full archimedean parameter matching is needed by this theorem.
+\end{remark}
+
+\section{What gamma-factor matching detects}
+Here we prove sufficient local tests. They only require equality of gamma divisors, not epsilon constants. We do not assert that global automorphic objects furnishing these tests exist. For a local parameter $V$ define $\gamma(s,V,\psi)=\epsilon(s,V,\psi)L(1-s,V^\vee)/L(s,V)$ with a fixed nontrivial additive character. Epsilon factors are nowhere zero, so their choice does not affect these divisors. The formulas used are standard Weil--Deligne and archimedean local factors \cite{deligne,at,atL}. Local converse theorems for generic representations should not be applied directly to signed non-generic Adams parameters.
+\begin{proposition}\label{prop:gammafinite}
+At a finite place, if for every irreducible Weil representation $\rho$ (trivial $\mathrm{SL}_2$ action) the gamma divisors of $V\otimes\rho^\vee$ and $U\otimes\rho^\vee$ agree, then $\ssW(V)=\ssW(U)$ as virtual Weil representations. Here $U,V$ are arbitrary finite signed Frobenius-semisimple parameters of the indicated kind.
+\end{proposition}
+\begin{proof}
+Let $X=q^{-s}$. For a Weil representation with inertia-invariant Frobenius eigenvalues $\beta$, the gamma divisor on $\C^\times$ in $X$ is the signed measure of zeros at $\beta^{-1}$ minus that of poles at $q^{-1}\beta^{-1}$. For a block $\rho'\boxtimes\Sp_j$, computing with \eqref{eq:standard} gives the same divisor as for its semisimple Weil string: the interior zero and pole factors telescope in the string with step $q^{-1}$. The identity extends by signed linearity. The map $\mu\mapsto\mu-(X\mapsto q^{-1}X)_*\mu$ is injective on finite-support signed measures, since a nonzero finite support cannot be invariant under dilation by $q^{-1}$. Thus the divisor determines the signed eigenvalue multiset in the inertia-invariant part of $\ssW$ of every twist. The multiplicity of the eigenvalue $1$ in that twisted invariant part is the signed dimension of $\operatorname{Hom}_W(\rho,\ssW(V))$, since the twist is semisimple. Varying irreducible $\rho$ identifies every multiplicity, proving the proposition.
+\end{proof}
+\begin{proposition}\label{prop:gammaarch}
+At a complex place, equality of gamma divisors after twists by $\chi_l$ for all sufficiently large positive integers $l$ implies $\mathcal H(U)=\mathcal H(V)$. At a real place the same conclusion holds if the tests are by $\operatorname{Ind}_{W_\C}^{W_\R}\chi_l$ for all sufficiently large $l$. Signed representations of finite support are allowed.
+\end{proposition}
+\begin{proof}
+Use $\Gamma_\C(s)=2(2\pi)^{-s}\Gamma(s)$ and
+\[
+ L(s,\chi_k\nu^{t+iu})=\Gamma_\C(s+t+iu+|k|/2).
+\]
+At a complex place choose $l$ so large that all angular indices $k+l$ are positive and all poles of the numerator $L(1-s,(V\otimes\chi_l)^\vee)$ and its comparison are far to the right of all poles of their denominator $L(s,V\otimes\chi_l)$. The left-hand divisor of gamma is then the signed union of zero strings $s=-h-l/2-j$ for $h\in\mathcal H(V)$, $j\ge0$ (negative multiplicity means a pole). Equality of such divisors gives equality of the signed strings. Taking the difference of the string measure and its translate by $-1$ recovers the finite initial multiset. This works even when different strings overlap. It proves the complex assertion.
+
+At a real place a one-dimensional Weil character twisted by $\operatorname{Ind}\chi_l$ gives a two-dimensional induced parameter. For a two-dimensional induced parameter with angular indices $\pm k$, tensoring with $\operatorname{Ind}\chi_l$ gives two induced parameters with positive indices $l+k$ and $l-k$ when $l>|k|$. This follows directly from restriction and the Weil group induction formula; any sign twist of a two-dimensional induced parameter is isomorphic to it. The corresponding local factors are $\Gamma_\C$ factors, one for each original restricted character, with shift $h+l/2$. The same separated-string argument applies. No real-place local converse assertion for virtual representations is required.
+\end{proof}
+
+\section{Conditional global criteria without continuation of the Adams product}
+Return to the global $\pi$. For any unbounded sequence of integers $m\ge2$ divisible by the common $M$ of Corollary~\ref{cor:bounded}, suppose that there are comparison parameters $U_{m,v}$, with the following hypotheses:
+\begin{enumerate}
+\item At each finite place $U_{m,v}\in\mathcal U_v$, unramified with no monodromy for almost all $v$ for each $m$, and $\ssW(U_{m,v})=\ssW(D_{m,v})$.
+\item At each infinite place $U_{m,v}\in\mathcal U_{\infty,v}$ and $\mathcal H(U_{m,v})=\mathcal H(D_{m,v})$.
+\end{enumerate}
+Such comparisons could in particular come from signed sums of unitary cuspidal representations of possibly different ranks with the indicated matching. There is no assertion here that these sums exist, or that weak automorphic matching at good primes automatically gives either matching condition above. By Propositions~\ref{prop:gammafinite} and \ref{prop:gammaarch}, local gamma-divisor tests would be sufficient at places without direct matching. Write
+\[
+ C_m=\log\frac{Q(U_m)}{Q(D_m)},\qquad
+ E_m=\sum_{v\mid\infty}\big(W(U_{m,v})-W(D_{m,v})\big),
+ \quad Q(U_m)=\prod_{v<\infty}q_v^{a(U_{m,v})}.
+\]
+\begin{theorem}[Two-cost criterion]\label{thm:global}
+Under hypothesis 1, $\limsup_{m\to\infty} C_m\le0$ implies temperedness at every finite place. More generally, a uniform upper bound on $C_m$ implies that at most finitely many finite places are nontempered. Under hypothesis 2, $\limsup_{m\to\infty}E_m/m\le0$ implies temperedness at every infinite place. Both bounds together imply the full all-place generalized Ramanujan conclusion for $\pi$.
+\end{theorem}
+\begin{proof}
+For each finite $v$, uniqueness in Lemma~\ref{lem:inject} identifies the comparison with the envelope. At all but a fixed finite set (the ramified places of $\Phi$), the local conductor difference is nonnegative for \emph{every} $m$ by Theorem~\ref{thm:finite}. At the remaining fixed finite set it is nonnegative for every sufficiently large $m$ in the sequence. For each fixed bad finite place $v$, the difference is a strictly positive integer for all sufficiently large $m$ in the sequence. Thus the eventual lower bound for $C_m$ from that place is at least $\log q_v>0$, with no negative contributions elsewhere. More generally, for any finite set of bad places the eventual lower bound is the sum of their $\log q_v$. If there were infinitely many such places, these sums would be unbounded, contradicting a uniform upper bound. This argument does not require a uniform large-$m$ threshold across infinitely many places.
+
+Let $r_\infty$ be the number of infinite places. Theorem~\ref{thm:arch} gives $E_m\ge4m\sum_{v\mid\infty}\theta_v-r_\infty d/2$. The assumed upper bound on $E_m/m$ implies that the sum of nonnegative exponents vanishes. Combining the two conclusions proves the theorem.
+\end{proof}
+\begin{corollary}
+Under hypothesis 1, a uniformly bounded arithmetic conductor $Q(U_m)$ already forces temperedness at all but finitely many finite places. Under hypotheses 1 and 2, a nonpositive asymptotic excess in the two costs suffices, without any assumption of continuation of the genuine Adams Euler product.
+\end{corollary}
+\begin{proof}
+Use Corollary~\ref{cor:bounded} and Theorem~\ref{thm:global}. For the first assertion, $Q(D_m)\ge1$, so an upper bound on $Q(U_m)$ gives an upper bound on $C_m$.
+\end{proof}
+At an originally unramified place, an envelope with trivial monodromy can contain only generators with $j=1$, by Lemma~\ref{lem:inject}. Matching therefore forces $2m\theta_v<1/2$ there, unless $\theta_v=0$. In particular, merely having unramified matching comparisons at almost all places along unbounded $m$ implies $\limsup_{q_v\to\infty}\theta_v=0$. This tail conclusion does not control a fixed exceptional place.
+
+The finite bound is not a mere sublinear-in-$m$ requirement: a fixed nontempered place has an eventual conductor defect independent of $m$, so $C_m=o(m)$ alone cannot exclude it. The archimedean requirement is different because the defect grows linearly. If the hypotheses and cost bounds hold, all genuine $D_m$ local factors are pole-free for $\Re s>0$: at finite places their shifts in \eqref{eq:lratio} are nonnegative and their underlying Weil eigenvalues have modulus one, while the archimedean gamma shifts have nonnegative real parts. The unramified Euler product then converges absolutely for $\Re s>1$ by the bound $|\tr A_v^{mk}|\le n$. Thus the desired sublinear right-hand boundary is a consequence, not a premise.
+
+\subsection{A right-ray growth formulation}
+For a family $V=(V_v)_v$ as above with finite signed degree $d$ at each place, let $V_v^\C$ be its restriction to $W_\C$ at real places and itself at complex places. Define the derived completion, on a sufficiently far right half-plane,
+\[
+ \widehat\Lambda(V,s)=Q(V)^{s/2}\prod_{v<\infty}L(s,V_v)\prod_{v\mid\infty}L(s,V_v^\C).
+\]
+This is not asserted to have a global functional equation. At a real place $L(s,V_v^\C)=L(s,V_v)L(s,V_v\otimes\mathrm{sgn})$ by the gamma duplication and induced-parameter formulas. At a complex place the factor is unchanged. A field discriminant factor of fixed signed degree cancels in ratios. Under the comparison hypotheses both products converge absolutely and are nonzero sufficiently far right for fixed $m$: the incomplete factors agree, and the Satake bound from the local unitary range gives a right convergence half-plane for the genuine product. The finitely many remaining factors are nonzero sufficiently far right. In fact, the finite ratio tends to $1$ as the real variable $\sigma$ tends to $+\infty$.
+\begin{proposition}\label{prop:ray}
+Under hypotheses 1 and 2, for each fixed $m$,
+\begin{equation}\label{eq:ray}
+ \log\left|\frac{\widehat\Lambda(U_m,\sigma)}{\widehat\Lambda(D_m,\sigma)}\right|
+ =\frac{\sigma}{2}C_m+ E_m\log\sigma+O_m(1)\qquad(\sigma\to+\infty).
+\end{equation}
+Thus the two costs can be identified from the first two successive right-ray growth coefficients, before any continuation.
+\end{proposition}
+\begin{proof}
+The signed dimensions of the comparisons are $d$ by the matching assumptions. Stirling's formula gives, for a fixed complex $z$, $\log|\Gamma(\sigma+z)/\Gamma(\sigma)|=\Re z\log\sigma+O_z(1/\sigma)$. On the complex restrictions the signed sum of the real parts of the shifts is $\sum(t+|k|/2)=W(V_v)$ by exponent symmetry. Thus the equal signed dimensions cancel the common gamma and $(2\pi)^{-\sigma}$ factors, leaving $E_m\log\sigma+O_m(1)$. The finite product ratio tends to $1$, and the conductor factor gives the first term. The order of the limits is important: $m$ is fixed in Stirling's formula. No uniformity in both variables is claimed.
+\end{proof}
+
+\section{Adversarial local tests: why matching is insufficient}
+The comparison and cost hypotheses must be separated. These local examples are not assertions of globally cuspidal counterexamples to Ramanujan.
+\subsection{Finite place}
+Take the unramified generic unitary complementary-series parameter $\Phi=\nu^{1/4}+\nu^{-1/4}$. For $m\ge2$ put $x=m/2$; then
+\[
+ D_m=2\I+\nu^x+\nu^{-x},\qquad U_m=2\I+\Sp_{2x+1}-\Sp_{2x-1}.
+\]
+The comparison is a signed combination of bounded parameters, with exactly the same semisimple Weil data and consequently the same gamma divisors after all Weil twists. Its conductor excess is $2$. Direct calculation gives
+\[
+ \frac{L(s,U_m)}{L(s,D_m)}=(1-q^{x-s})(1-q^{1-x-s}).
+\]
+The ratio after inserting the finite conductor factors is
+\[
+ q^s-q^x-q^{1-x}+q^{1-s},
+\]
+which is invariant under $s\mapsto1-s$. Thus even symmetry of a ratio in a functional equation is not an argument for equality of conductors or equality of the actual local $L$ factors. In particular the genuine extreme pole may be removed in the comparison.
+\subsection{Complex place}
+Use the same complementary parameter at a complex place, with $x=m/2$. The comparison
+\[
+ U_m=2\I+\chi_{2x}+\chi_{-2x}
+\]
+is actual tempered and has the same holomorphic and antiholomorphic weight multisets as $D_m$. Its angular-weight excess is $2x$. Its local gamma divisors agree with those of $D_m$ after arbitrary character twists: in the formula
+\[
+ \gamma(s,\chi_k\nu^z,\psi)\ \doteq\
+ \frac{\Gamma(1-s-z+|k|/2)}{\Gamma(s+z+|k|/2)}
+\]
+(the symbol $\doteq$ denotes equality up to a nowhere-zero entire factor), one may replace $|k|$ by $k$ simultaneously in numerator and denominator. Indeed for $k=-K<0$ the recurrence of $\Gamma$ gives a constant factor $(-1)^K$ in that ratio. Thus the divisor is determined by the two multisets $z+k/2$ and $z-k/2$. A character twist translates these multisets, and both agree in this example. On the other hand the ratio of local $L$ factors is
+\[
+ \frac{\Gamma_\C(s+x)}{\Gamma_\C(s-x)}
+ =(2\pi)^{-2x}\prod_{j=0}^{2x-1}(s-x+j),
+\]
+a polynomial of degree $2x$ which is symmetric up to a sign under $s\mapsto1-s$. This is an explicit archimedean ambiguity with linear cost, compatible with reflection. The examples also show why local genericity of comparison constituents is not genericity of a signed difference.
+
+\section{Remaining analytic problem and failed shortcuts}
+The shortest implication chain furnished here is:
+\begin{center}
+\begin{tabular}{c}
+Signed unitary comparison on an unbounded set of Adams orders\\
+$\Downarrow$ \quad \small{local matching or the gamma-divisor tests}\\
+Unique finite envelope and exact archimedean defect\\
+$\Downarrow$ \quad \small{nonpositive conductor excess and sublinear angular excess}\\
+All-place temperedness, hence absolute convergence on $\Re s>1$.
+\end{tabular}
+\end{center}
+The first line with the requisite matching is not known for general $\pi$. Even if weak matching were established at almost all places, the matching at omitted places and the two growth bounds would still need proof. One possible analytic target is to establish the bounds in Proposition~\ref{prop:ray} directly by constructing a fixed signed-degree comparison with controlled right-ray growth. This is not the same as establishing a functional equation. Our local examples rule out the implication from gamma matching and reflection alone. We know of no unconditional way to obtain this comparison and its budgets from currently established general Rankin--Selberg theory.
+
+Several attempted simplifications fail at the level of normalizations. At good places cyclic base change with residue degree $f$ raises each Satake parameter to the $f$th power while replacing $q$ by $q^f$, so it leaves the normalized exponent unchanged. Selecting multiples of $m$ in the usual Rankin--Selberg logarithm by the identity $m^{-1}\sum_{\zeta^m=1}\zeta^k=\mathbf1_{m\mid k}$ changes the variable from $s$ to $ms$; a functional equation centered at $1/2$ in the original variable is centered at $m/2$ after this rescaling. No continuation or uniform zero-count estimate for an average is thereby obtained. Likewise, a prime-power moment estimate with weight $q^{-k\sigma}$ for fixed $k$ is not an estimate with weight $q^{-o(k)}$ as $k$ grows. Jiang's recent preprint on Hypothesis H \cite{jiang}, even if its claimed generality is accepted, does not by that claim alone establish the sublinear Adams boundary. We have not audited that preprint. The conditional tensor amplification and stable automorphy of Getz--Hahn--Yao \cite{ghy} explicitly use global analytic input for higher products; we do not assume it here. The classical bound of Blomer--Brumley \cite{bb} is not improved by the present note.
+
+The proved content is Theorems~\ref{thm:factor}, \ref{thm:finite}, \ref{thm:arch}, the gamma-divisor tests, and their conditional global consequences. These are distinct from a rightmost-pole identity: they detect the extra cost of changing genuine local data while preserving weaker matching invariants, and do not require continuation of the genuine product. The open step is a global analytic mechanism that supplies the comparisons and cost bounds (or directly rules out their positive defects). No global pole-free half-plane beyond the known bounds has been proved for a general nontempered candidate. The full conjecture remains unresolved.
+
+\paragraph{AI assistance and review status.} This note was developed, proved, adversarially checked and drafted with substantial assistance from OpenAI ChatGPT. The two listed addresses are contact bylines. No independent research subagent or independent human referee was available for this pass. The literature comparison is targeted, not an exhaustive priority search. No external publication or submission is implied.
+
+\begin{thebibliography}{99}
+\bibitem{deligne} P. Deligne, Les constantes des \(\acute{e}\)quations fonctionnelles des fonctions \(L\), in \emph{Modular Functions of One Variable II}, Lecture Notes in Math. 349, Springer, 1973, pp. 501--597. \href{https://doi.org/10.1007/BFb0066719}{doi:10.1007/BFb0066719}.
+\bibitem{tadic} M. Tadi\'c, Classification of unitary representations in irreducible representations of general linear group (non-Archimedean case), \emph{Ann. Sci. \(\acute{E}\)cole Norm. Sup.} (4) 19 (1986), 335--382. \href{https://doi.org/10.24033/asens.1510}{doi:10.24033/asens.1510}.
+\bibitem{ms} W. M\"uller and B. Speh, with an appendix by E. Lapid, Absolute convergence of the spectral side of the Arthur trace formula for \(\GL_n\), \emph{Geom. Funct. Anal.} 14 (2004), 58--93, especially \S3 and Lemma 3.1. \href{https://doi.org/10.1007/s00039-004-0452-0}{doi:10.1007/s00039-004-0452-0}.
+\bibitem{bb} V. Blomer and F. Brumley, On the Ramanujan conjecture over number fields, \emph{Ann. of Math.} (2) 174 (2011), 581--605. \href{https://doi.org/10.4007/annals.2011.174.1.18}{doi:10.4007/annals.2011.174.1.18}.
+\bibitem{at} M. Adrian and S. Takeda, A local converse theorem for Archimedean \(\GL(n)\), \emph{Forum Math.} 35 (2023), 793--808; see the local factor formulas in \S\S2--3. \href{https://arxiv.org/abs/2303.10000}{arXiv:2303.10000}.
+\bibitem{atL} M. Adrian and S. Takeda, On local \(L\)-factors for Archimedean \(\GL(n)\), \emph{J. Algebra} 653 (2024), 133--155. \href{https://doi.org/10.1016/j.jalgebra.2024.05.004}{doi:10.1016/j.jalgebra.2024.05.004}.
+\bibitem{ghy} J. R. Getz, H. Hahn and H. Yao, \emph{Triple product $L$-functions and the Ramanujan conjecture}, \href{https://arxiv.org/abs/2509.14381}{arXiv:2509.14381v1}, 2025, especially Theorems 1.2--1.3 and the discussion of stable automorphy in \S5.
+\bibitem{jiang} Y. Jiang, \emph{On Hypothesis H of Rudnick and Sarnak}, \href{https://arxiv.org/abs/2507.20653v2}{arXiv:2507.20653v2}, revision 2 November 2026 (preprint claim, not an input to the proofs here).
+\end{thebibliography}
+\end{document}
