@@ -1,0 +1,299 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ordp}{\operatorname{poleord}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\title{Rightmost poles of virtual Adams--Rankin products\\and an all-place criterion for Ramanujan}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026 \quad\textbullet\quad Revised research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a unitary cuspidal representation of $\GL_n$ over a number field, form a virtual local parameter by taking the $m$th Adams operation of its endomorphism parameter. At an unramified place the resulting Euler factor has roots $\alpha_i^m\overline{\alpha_j}^{\,m}$ and nonnegative logarithmic coefficients. At every place, including places with monodromy and the real and complex places, the rightmost possible real pole is an actual pole, at twice $m$ times the largest absolute Langlands exponent. Its order is a positive squared norm of a virtual compact-group character. We prove an exact formula for the boundary of holomorphy of the completed virtual product and show that its growth rate recovers the supremum of the local exponents. Only an unbounded subsequence of holomorphy bounds with sublinear boundary is needed for the full all-place Ramanujan conjecture. The virtual parameter has dimension $n^2$ and admits a hook-Schur presentation of total unsigned dimension polynomial in $m$ for fixed $n$. A further result separates isolated exceptional exponents from the finite-place tail: a maximal finite-place exception forces infinitely many poles on a vertical line, whereas an isolated maximal archimedean exception forces linearly many real poles for large $m$. This gives a two-part criterion permitting a sublinear number of poles and a varying set of omitted places. The needed global analytic input is not proved here; this is a local noncancellation result and conditional reduction, not a solution of the conjecture.
+\end{abstract}
+
+\section{Scope and normalization}
+The target is MathDB \#405783 (JSP-001034): every local component of every cuspidal automorphic representation $\pi$ of $\GL_n(\mathbb A_F)$, with $F$ a number field, $n\geq2$, and unitary central character, is tempered \cite{mathdb,sarnak}. The scope includes ramified and archimedean places. We use normalized induction and the standard unitary normalization of local Langlands and $L$-functions. In particular $\nu=|\cdot|_v$ denotes the local norm character on the Weil group (geometric Frobenius has norm $q_v^{-1}$ at finite $v$). On $\CC^\times$ the normalized absolute value is $z\bar z$, not its square root. A twist by $\nu^t$ shifts $L(s)$ to $L(s+t)$.
+
+Write the local Langlands parameter as
+\begin{equation}\label{eq:split}
+ \Phi_v=\bigoplus_{t\in I_v} \nu^t T_{v,t},\qquad
+ \theta_v=\max_{t\in I_v}|t|,
+\end{equation}
+where $I_v\subset\RR$ is finite and each nonzero $T_{v,t}$ is tempered. At a finite place we use the equivalent $W_{F_v}\times\SL_2(\CC)$ description of Weil--Deligne parameters, with bounded Weil part for a tempered parameter and algebraic $\SL_2$ part; at an infinite place we use $W_{F_v}$. The local Langlands classification, including compatibility with induction and duals, supplies \eqref{eq:split} \cite{henniart,at,bb}. All parameters and virtual operations below use this description, \emph{before} taking monodromy kernels.
+
+For a generic unitary local representation, the tempered blocks at $t$ and $-t$ agree as multisets: indeed, the Hermitian dual of a normalized induced module with block $\tau\nu^t$ has block $\tau^h\nu^{-t}$, and $\tau^h\simeq\tau$ for tempered $\tau$. Unitarity identifies the Hermitian dual with the original representation, and uniqueness of the Langlands data gives the equality. The cuspidal representation with unitary central character is globally unitary and its local components are unitary and generic. Here the generic standard module is irreducible (cf. the normalized-induction description in \cite[Section 1.1]{bb}). Thus $T_{v,t}\simeq T_{v,-t}$, with absent blocks interpreted as zero. In particular both extrema $\pm\theta_v$ occur. This symmetry is stronger than merely saying that the determinant has unit absolute value. At an unramified finite place, with Satake matrix $A_v$ and eigenvalues $\alpha_i(v)$, it gives
+\begin{equation}\label{eq:satake}
+ \max_i|\alpha_i(v)|=q_v^{\theta_v},\qquad
+ \{\alpha_i(v)^{-1}\}_i=\{\overline{\alpha_i(v)}\}_i .
+\end{equation}
+At the infinite places $t$ in \eqref{eq:split} is the real \emph{twist of a tempered block}, not the absolute real part of an arbitrarily chosen gamma shift. In particular, the positive half-integral gamma shifts of discrete series do not signal nontemperedness.
+
+The established estimates include the all-place bound $\theta_v\leq 1/2-1/(n^2+1)$ and the sharper rank $2,3,4$ bounds $7/64,5/14,9/22$, respectively \cite{lrs,ms,bb}. Only a uniform finite bound on $\theta_v$ is used below. The general vanishing of $\theta_v$ is open.
+
+\section{The virtual construction and its extreme local pole}
+For a representation $U$ let $\psi_m U$ be its $m$th Adams operation in the integral representation ring, defined by the character identity
+\[
+ \chi_{\psi_m U}(g)=\chi_U(g^m),\qquad m\geq1.
+\]
+It can be constructed by Newton identities in exterior powers; it is additive, multiplicative and commutes with duals. These are equalities of virtual representations, not a homomorphism $g\mapsto g^m$ on a nonabelian group. In particular $\psi_m(\nu^t T)=\nu^{mt}\psi_m(T)$. Define
+\begin{equation}\label{eq:virt}
+ D_{m,v}=\psi_m(\Phi_v)\otimes\psi_m(\Phi_v)^\vee
+       =\psi_m(\Phi_v\otimes\Phi_v^\vee),\qquad
+ L_{m,v}(s)=L(s,D_{m,v}).
+\end{equation}
+The local factor for a virtual representation $\sum_j c_j U_j$ is $\prod_j L(s,U_j)^{c_j}$, with integral signed multiplicities. This definition is unambiguous by multiplicativity for direct sums. Unlike an ordinary parameter, a virtual parameter can produce zeros as well as poles. No assertion of local or global automorphy of $D_{m,v}$ is made.
+
+\begin{lemma}[Tempered factors]\label{lem:temp}
+Let $U$ be any virtual combination of tempered local parameters. Then $L(s,U)$ is holomorphic and nonzero in $\re s>0$. Its pole order at the real point $s=0$, counted with negative sign for a zero, equals the signed multiplicity of the trivial parameter in $U$.
+\end{lemma}
+\begin{proof}
+It suffices to treat actual irreducible tempered parameters. At a finite place each such parameter is of the form $\rho\boxtimes\Sp_d$, where $\rho$ has bounded Weil image and $\Sp_d=\Sym^{d-1}(\CC^2)$. The local factor is
+\[
+ L(s,\rho\boxtimes\Sp_d)=L(s+(d-1)/2,\rho),\quad
+ L(s,\rho)=\det(1-q_v^{-s}\rho(\mathrm{Fr})\mid\rho^{I})^{-1}.
+\]
+Here $I$ is inertia and $\mathrm{Fr}$ is geometric Frobenius. The inertia-fixed eigenvalues have modulus one. A pole at real $s=0$ therefore requires $d=1$ and Frobenius eigenvalue $1$ on inertia invariants, precisely a trivial Weil constituent. The pole order equals its multiplicity. This uses the monodromy kernel of the parameter, not all eigenvalues of its Weil--Deligne Frobenius.
+
+At a complex place, a unitary character $(z/|z|_{\rm usual})^k|z|_v^{iu}$, $k\in\mathbb Z$, $u\in\RR$, has factor $\Gamma_\CC(s+|k|/2+iu)$. At a real place the one-dimensional parameters $\operatorname{sgn}^{\epsilon}|\cdot|^{iu}$ have factors $\Gamma_\RR(s+\epsilon+iu)$, $\epsilon=0,1$; the irreducible two-dimensional parameters induced from the above complex characters with $k\ne0$ have factors $\Gamma_\CC(s+|k|/2+iu)$. Here
+\[
+ \Gamma_\RR(s)=\pi^{-s/2}\Gamma(s/2),\qquad
+ \Gamma_\CC(s)=2(2\pi)^{-s}\Gamma(s).
+\]
+These have no zeros, and the only pole at real $s=0$ in the listed unitary parameters is the simple pole for the trivial parameter. The formulas are the standard local archimedean factors \cite{at}. Extension by signed multiplicities gives the lemma.
+\end{proof}
+
+\begin{theorem}[Extreme-pole noncancellation]\label{thm:local}
+For every $v$ and every positive integer $m$, the factor $L_{m,v}$ has no zeros or poles in $\re s>2m\theta_v$. At the real point $s=2m\theta_v$ it has a pole of strictly positive order. More precisely, if $T=T_{v,-\theta_v}=T_{v,+\theta_v}$ up to isomorphism and $K$ is the compact closure of the image of the tempered parameter $T$ (using $W_{F_v}\times\mathrm{SU}(2)$ at finite $v$, and $W_{F_v}$ at infinite $v$), then
+\begin{equation}\label{eq:order}
+ \ordp_{s=2m\theta_v} L_{m,v}(s)
+ =\int_K |\tr(k^m)|^2\,dk
+ =\sum_{\xi\in\widehat K} b_\xi^2\ \geq\ 1,
+\end{equation}
+where $dk$ is probability Haar measure, $k$ is viewed as a matrix in the defining representation of the image closure, and $\psi_m T=\sum_\xi b_\xi\xi$ on $K$.
+\end{theorem}
+\begin{proof}
+The additivity and twist identity for Adams operations decompose $D_{m,v}$ as
+\begin{equation}\label{eq:slope}
+ \sum_{t,u\in I_v}\nu^{m(t-u)}\bigl(\psi_m T_{v,t}\otimes (\psi_m T_{v,u})^\vee\bigr).
+\end{equation}
+Each parenthesized term is a virtual combination of tempered parameters: polynomial operations on the bounded Weil part remain bounded, and the $\SL_2$ operations are algebraic. Lemma \ref{lem:temp} bounds its zeros and poles after twisting by $m(t-u)$ to $\re s\leq m(u-t)\leq 2m\theta_v$. At the extreme real point, only $t=-\theta_v$, $u=+\theta_v$ can contribute, since the other terms have strictly smaller upper bounds. If $\theta_v=0$, there is just the one grouped pair $t=u=0$. The extreme term is the twist of the virtual endomorphism representation of $\psi_m T$, by $\nu^{-2m\theta_v}$.
+
+The signed multiplicity of the trivial representation in this endomorphism representation is the inner product of the character of $\psi_m T$ with itself. To justify computing it on $K$, at a finite place the algebraic $\SL_2(\CC)$ has the Zariski-dense compact subgroup $\mathrm{SU}(2)$; invariance under $W_{F_v}\times\mathrm{SU}(2)$ and under the closure of its image is equivalent to invariance under the full local parameter group. The same closure argument without $\mathrm{SU}(2)$ works at infinite places. All actual and virtual terms in the endomorphism representation come from tensor constructions on $T$ and its dual. Thus the multiplicity in Lemma \ref{lem:temp} is exactly the integral in \eqref{eq:order}. Character orthogonality gives the sum of integer squares; the sum is nonzero because the virtual character at the identity is $\dim T>0$. This proves positivity of the pole order even in the presence of negative virtual multiplicities.
+\end{proof}
+
+\begin{remark}[A monodromy check]
+Take $T=\rho\boxtimes\Sp_2$ at a finite place, with $\rho$ any irreducible bounded Weil parameter, possibly ramified. For $m\ge2$, comparison on the diagonal torus gives $\psi_m\Sp_2=\Sp_{m+1}-\Sp_{m-1}$. The Clebsch--Gordan rule gives
+\[
+ (\Sp_{m+1}-\Sp_{m-1})^{\otimes2}
+ =\Sp_{2m+1}-\Sp_{2m-1}+2\Sp_1.
+\]
+Indeed the tensor squares contain the odd-dimensional strings $\Sp_{2m+1},\Sp_{2m-1},\ldots,\Sp_1$ and $\Sp_{2m-3},\ldots,\Sp_1$, respectively; the cross product contains $\Sp_{2m-1},\ldots,\Sp_3$. Put $U_m=\psi_m\rho\otimes(\psi_m\rho)^\vee$. By the monodromy shift formula the virtual local factor of the endomorphism is
+\[
+ \frac{L(s+m,U_m)L(s,U_m)^2}{L(s+m-1,U_m)}.
+\]
+Its order at zero is twice the signed trivial multiplicity in $U_m$, a positive squared character norm times two. This verifies the monodromy calculation even with nontrivial inertia, without assuming that Adams operations commute with taking inertia invariants or monodromy kernels. For $\rho=\one$ the displayed quotient has a zero at $s=-(m-1)$ and a double pole at $s=0$. For the paired parameter $\nu^{-t}T\oplus\nu^tT$ with $t>0$, the extreme term is shifted to $s=2mt$ and its pole survives all lower twist differences. This is a local calculation, not an assertion of a global nontempered cusp form. It also shows why positivity of \emph{all} virtual local factors cannot be assumed.
+\end{remark}
+
+
+\begin{remark}[Independent real-place check]\label{rem:realcheck}
+Write $I_{k,u}$ for the two-dimensional representation of $W_{\RR}$ induced from $(z/|z|_{\rm usual})^k|z|_\CC^{iu}$, with $k>0$, and $\eta$ for the sign character. On $\CC^\times$, the two weights of $I_{k,u}$ have angular indices $\pm k$; on $j\CC^\times$ its trace is zero, where $j^2=-1$ and $jzj^{-1}=\bar z$. For even $m$ the $m$th power of $jz$ is $(-|z|_{\rm usual}^2)^{m/2}$. Consequently, comparison on the two components of $W_{\RR}$ gives the virtual identity
+\[
+ \psi_m I_{k,u}=I_{mk,mu}+
+ \begin{cases}
+  0,&m\text{ odd},\\
+  (-1)^{km/2}\nu^{imu}(\one-\eta),&m\text{ even}.
+ \end{cases}
+\]
+The norm on $W_{\RR}$ restricts to $|z|_\CC$ and is $1$ at $j$. In the even case, $I_{mk,mu}\otimes\eta\simeq I_{mk,mu}$, so the cross terms in the virtual endomorphism vanish. Since $I_{mk,mu}\otimes I_{mk,mu}^\vee=\one+\eta+I_{2mk,0}$, its Adams endomorphism is
+\[
+ D_m(I_{k,u})=I_{2mk,0}+3\one-\eta \quad(m\text{ even}).
+\]
+The factor is $\Gamma_\CC(s+mk)\Gamma_\RR(s)^3/\Gamma_\RR(s+1)$; the pole at zero has order $3$, not the order $1$ of the odd case. This directly checks the virtual sign and the gamma normalization. As in the monodromy example, paired real twists move the extreme pole to $2m\theta$; the example is local, not a claim of a global exceptional form.
+\end{remark}
+
+\section{A positive incomplete product and its convergence boundary}
+Fix a finite set $S$ containing all infinite places and all finite places at which $\pi$ is ramified. Outside $S$, the character identity defining $\psi_m$ implies that its virtual eigenvalue multiset on Frobenius equals the actual multiset $\{\alpha_i(v)^m\}$. Indeed all power sums agree, or equivalently restriction to the diagonal torus sends each weight to its $m$th power. From \eqref{eq:satake},
+\begin{align}
+ P_m^S(s)&=\prod_{v\notin S}L_{m,v}(s),\label{eq:partial}\\
+ \log P_m^S(s)&=\sum_{v\notin S}\sum_{k\geq1}
+ \frac{|\tr A_v^{mk}|^2}{k}\,q_v^{-ks}.\label{eq:log}
+\end{align}
+Initially these are identities in a right half-plane of absolute convergence. In particular the logarithmic series has nonnegative real coefficients. The exponential is itself a Dirichlet series with nonnegative coefficients, indexed by positive integer norms (or integral ideals supported outside $S$). Formal multiplication is legitimate since only finitely many terms contribute to any fixed norm. At a real $s$, convergence of the logarithmic series implies convergence of the exponential series, by nonnegative summation; the converse follows because the exponential series dominates the logarithmic series coefficientwise. Denote their common abscissa of convergence by $a_m(S)$.
+
+\begin{lemma}[Uniform finite-place squeeze]\label{lem:abscissa}
+Let $\Theta_{S^c}=\sup_{v\notin S}\theta_v$. Then
+\begin{equation}\label{eq:squeeze}
+ 2m\Theta_{S^c}\ \leq\ a_m(S)\ \leq\ 1+2m\Theta_{S^c}.
+\end{equation}
+Moreover $a_m(S)\leq m$ by ordinary Rankin--Selberg theory.
+\end{lemma}
+\begin{proof}
+At fixed $v\notin S$ put $R=\max_i|\alpha_i(v)|$. The rational generating function
+\[
+ \sum_{k\geq1}(\tr A_v^{mk})z^k
+ =\sum_i \frac{\alpha_i(v)^m z}{1-\alpha_i(v)^m z}
+\]
+has radius $R^{-m}$. Equal eigenvalues after taking $m$th powers contribute positive multiplicities to their common simple poles, and distinct denominators cannot cancel a pole. Hence $\limsup_{k\to\infty}|\tr A_v^{mk}|^{1/k}=R^m$. By the root test the subseries of \eqref{eq:log} at this place diverges for real $s<2m\theta_v$. This proves the lower bound, including the supremum over all unramified places outside $S$. For the upper bound, $|\tr A_v^{mk}|^2\leq n^2 q_v^{2mk\Theta_{S^c}}$, and the resulting majorant is bounded by $n^2\log\zeta_F(s-2m\Theta_{S^c})$ for real $s>1+2m\Theta_{S^c}$. These arguments also establish the finite abscissa and its nonnegativity.
+
+Finally, the terms in \eqref{eq:log} are $m$ times the subseries of $\log P_1^S(s/m)$ restricted to indices divisible by $m$. Since the ordinary Rankin--Selberg product for $\pi\times\pi^\vee$ converges absolutely in $\re s>1$ \cite{js,jps}, its positive logarithmic series does also. Thus \eqref{eq:log} converges when $s>m$.
+\end{proof}
+
+We use the following standard positivity principle (Landau's lemma), including a proof to specify the precise analytic requirement. If a Dirichlet series $f(s)=\sum_{N\geq1}c_N N^{-s}$ with $c_N\geq0$ has a finite abscissa $a$, it cannot extend holomorphically through the real point $a$. Otherwise a disk of radius $r>0$ around $a$ provides a continuation; take $s_0=a+r/4$. The disk of radius $r/2$ around $s_0$ is contained in the continuation disk, so the Taylor series has radius at least $r/2>s_0-a$. Evaluate this expansion at $s_0-h<a$ within that radius, with $h>0$. Termwise differentiated series at $s_0$ have $(-1)^j f^{(j)}(s_0)=\sum c_N(\log N)^j N^{-s_0}\geq0$. Nonnegative summation in the Taylor series therefore gives $f(s_0-h)=\sum c_N N^{-(s_0-h)}<\infty$, contradicting the definition of $a$. In particular $P_m^S$ has a nonremovable holomorphy obstruction at $a_m(S)$. No assertion about the behavior of its logarithm after continuation is needed.
+
+\section{Exact all-place boundary formula}
+Define the completed virtual product in its initial region by
+\begin{equation}\label{eq:completion}
+ \A_m(s)=P_m^S(s)\prod_{v\in S}L_{m,v}(s).
+\end{equation}
+We omit a conductor exponential, which is entire and nowhere zero and has no effect on the statements. Put
+\[
+ M_m(S)=2m\max_{v\in S}\theta_v,\qquad
+ B_m=\max\{a_m(S),M_m(S)\},\qquad \Theta=\sup_v\theta_v.
+\]
+The product \eqref{eq:completion} is independent of $S$ on the common initial half-plane.
+
+\begin{theorem}[Global boundary and asymptotic recovery]\label{thm:global}
+For every $m\geq1$, $\A_m$ is holomorphic and nonzero in $\re s>B_m$, and does not admit a holomorphic continuation through the real point $s=B_m$ from that half-plane. In particular $B_m$ is independent of $S$. If $\A_m$ admits a meromorphic continuation through $B_m$, then $B_m$ is a pole, and there are no poles farther to the right. Unconditionally,
+\begin{equation}\label{eq:limit}
+ 2m\Theta\ \leq\ B_m\ \leq\ 1+2m\Theta,
+ \qquad \lim_{m\to\infty}\frac{B_m}{2m}=\Theta.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $a=a_m(S)$ and $M=M_m(S)$. For $\re s>a$, \eqref{eq:log} converges normally and its exponential is nonzero. The product of local factors over $S$ is holomorphic and nonzero for $\re s>M$ by Theorem \ref{thm:local}. At the real point $M$, the factors attaining the maximum have strictly positive pole orders and all other factors are holomorphic and nonzero there. Thus this finite product has a pole at $M$.
+
+If $a>M$, the finite product is nonzero and holomorphic near $a$, so any extension of $\A_m$ through $a$ would extend $P_m^S$ there, contrary to Landau's lemma. If $a<M$, the incomplete product is holomorphic and nonzero near $M$, so cannot cancel the pole there. Finally if $a=M$, the inequality $P_m^S(s)\geq1$ for real $s>a$ implies that $|\A_m(s)|\to\infty$ as $s\downarrow M$: the finite product has a pole. Consequently it cannot be holomorphic at $M$ in this boundary case either. These three cases establish the exact boundary and, if meromorphic continuation is available, its pole character. Equality of the products in their initial common half-plane and uniqueness of continuation show that the boundary does not depend on $S$.
+
+Apply \eqref{eq:squeeze} and use $\Theta=\max(\Theta_{S^c},\max_{v\in S}\theta_v)$ to obtain \eqref{eq:limit}.
+\end{proof}
+
+\begin{corollary}[All-place Ramanujan criterion]\label{cor:criterion}
+For a fixed $\pi$ as above the following are equivalent:
+\begin{enumerate}
+ \item $\pi_v$ is tempered at every place.
+ \item For every $m\geq1$, $\A_m$ is holomorphic on $\re s>1$ (as continuation of the initial product).
+ \item There are integers $m_j\to\infty$ and real numbers $b_j\geq0$ with $b_j/m_j\to0$ such that $\A_{m_j}$ is holomorphic on $\re s>b_j$.
+\end{enumerate}
+In (3), full functional equations, entire continuation, and actual automorphy of the virtual transfers are not assumed. A single bound of this type at order $m$ with boundary $b$ already gives $\theta_v\leq b/(2m)$ at \emph{every} place.
+\end{corollary}
+\begin{proof}
+Theorem \ref{thm:global} implies (1)$\Rightarrow$(2), and (2)$\Rightarrow$(3) is immediate. Holomorphy on $\re s>b_j$ forces $B_{m_j}\leq b_j$ since otherwise $B_{m_j}$ is a point of that domain where the function cannot extend holomorphically. Thus $\Theta\leq b_j/(2m_j)$ by \eqref{eq:limit}, giving (1). The finite-order bound follows identically.
+\end{proof}
+
+
+\section{Isolated exponents and a pole-count criterion}
+The boundary theorem gives no general meromorphic continuation. There is, however, a region where the product is unconditionally meromorphic and its poles can be counted if the maximal exponent is separated from the finite-place tail. Write
+\[
+ \eta_f=\limsup_{q_v\to\infty,\ v\text{ finite}}\theta_v,
+ \qquad \Theta_f=\sup_{v\text{ finite}}\theta_v.
+\]
+Here the limsup ignores every fixed finite set. For each $\epsilon>0$, there are only finitely many finite places with $\theta_v>\eta_f+\epsilon$; finitely many places have norm below any fixed bound. All these numbers are finite and nonnegative. If $\Theta>\eta_f$, then the supremum $\Theta$ is attained at a finite nonempty set of places, and there is a strict gap between it and the remaining exponents: choose $\eta_f<c<\Theta$ and include all places above $c$ and all infinite places in a finite set.
+
+\begin{theorem}[Poles for isolated exceptions]\label{thm:isolated}
+Suppose $\Theta>\eta_f$. For all sufficiently large $m$, $\A_m$ is meromorphic near its right boundary $2m\Theta$, and at that real point its pole order is exactly the sum of the local orders in \eqref{eq:order} over places with $\theta_v=\Theta$. Moreover:
+\begin{enumerate}
+\item If a finite place attains $\Theta$, there are infinitely many distinct poles on the line $\re s=2m\Theta$, for every sufficiently large $m$.
+\item If no finite place attains $\Theta$, there is a constant $d>0$ depending only on $\pi$ such that, for all sufficiently large $m$, there is a pole at every point
+\[
+ s=2m\Theta-2j,\qquad j\in\mathbb Z_{\ge0},\quad 2j<dm.
+\]
+All these points have $\re s>1$; in particular their number is at least $dm/2$.
+\end{enumerate}
+The poles asserted in both cases lie in a half-plane where the incomplete Euler product converges absolutely and the completion is a finite meromorphic product. Thus no global continuation hypothesis is needed to establish these poles.
+\end{theorem}
+\begin{proof}
+Choose $c$ with $\eta_f<c<\Theta$, and enlarge $S$ to include every finite place with $\theta_v>c$, all ramified places and all infinite places. Then $a_m(S)\le1+2mc<2m\Theta$ for large $m$. Hence $P_m^S$ is holomorphic and nonzero on a neighborhood of the entire line $\re s=2m\Theta$. Every member of the finite product over $S$ is meromorphic on $\CC$. At the real point $2m\Theta$, the extreme local pole orders add, and no other factor has a zero or pole. This proves the first assertion, including the exact boundary by Theorem \ref{thm:global}.
+
+For (1), take a rational prime $p$ below a maximizing finite place. Group all finite factors in $S$ above $p$. Each is rational in $q_v^{-s}=p^{-f_vs}$, $f_v$ a positive integer, so the group has common imaginary period $2\pi/\log p$. Its positive pole order at $2m\Theta$ repeats at the points $2m\Theta+2\pi i\ell/\log p$, $\ell\in\mathbb Z$. For another rational prime $p'$, each rational local factor has only finitely many arithmetic progressions of singularities (zeros or poles) on this line, with imaginary step $2\pi/\log q_w$. Any one of those progressions intersects the selected progression in at most one point: two distinct intersections would imply $\log q_w/\log p\in\mathbb Q$, contrary to unique factorization since $q_w$ is a power of $p'\ne p$. The other finite factors therefore exclude at most finitely many selected points. Each archimedean factor is a finite quotient of shifted gamma functions; on the fixed vertical line it has only finitely many singularities, since the imaginary parts belong to a finite set. Excluding these as well leaves infinitely many actual poles, with the pole order of the $p$-group. The incomplete product has no zeros there. This argument uses exact coincidences, not approximate phase alignment. The finite-Euler-factor noncancellation mechanism is standard; compare Farmer--Pitale--Ryan--Schmidt \cite[Proposition 2.1]{fprs}, where a quotient of two completed $L$-functions is studied using the same incommensurable periods. Here the positive order at the real extreme specifies the singularities as poles, rather than merely zeros or poles.
+
+For (2), the separation assumption implies $\Theta_f<\Theta$: otherwise a sequence of distinct finite places tending to the supremum would give $\eta_f=\Theta$. Choose $d>0$ strictly smaller than $1/2$, $2(\Theta-\Theta_f)$, and each positive number $2\Theta-(u-t)$ for all the finitely many pairs $t,u\in I_v$ at infinite places with $u-t<2\Theta$. If there are no such pairs, the last restriction is vacuous. For large $m$ and $0\le2j<dm$, the real point $s=2m\Theta-2j$ is above $1+2m\Theta_f$ and above all the upper bounds for zeros or poles of the strictly lower archimedean twist-difference terms in \eqref{eq:slope}. In particular, all finite factors, including the absolutely convergent incomplete product, are holomorphic and nonzero there.
+
+It remains to check the extreme archimedean terms, which are twists of $U=\psi_m T\otimes(\psi_m T)^\vee$. Restriction to $\CC^\times$ (the index-two subgroup at a real place) shows that every angular index in $U$ is a multiple of $m$: Adams multiplies the original indices by $m$, and the tensor with the dual subtracts indices. At a real place, each irreducible two-dimensional summand with nonzero angular index is determined by its positive angular index and its unitary norm twist, so the same statement holds for the signed multiplicities after grouping irreducibles. Every factor with a nonzero angular index has real gamma shift at least $m/2$, and therefore cannot have a pole or a zero at the shifted point $-2j$ since $2j<dm<m/2$. The remaining factors at a complex place are $\Gamma_\CC(s+iu)$ and at a real place are $\Gamma_\RR(s+\epsilon+iu)$, $\epsilon=0,1$. At real $s=-2j$, a pole occurs precisely for $u=0$ (and $\epsilon=0$ at a real place), and is simple in each actual constituent. The signed order is exactly the signed multiplicity of the trivial parameter, hence the same strictly positive integer as at zero by \eqref{eq:order}. Thus all maximizing archimedean factors contribute positive orders at each stated point, with no other possible cancellation. The number of nonnegative integers $j$ satisfying $2j<dm$ is $\lceil dm/2\rceil$. This completes the proof.
+\end{proof}
+
+\begin{corollary}[Two-part pole-count criterion]\label{cor:count}
+For a fixed $\pi$ as above, suppose an unbounded sequence of orders $m_j$ satisfies both:
+\begin{enumerate}
+\item For some finite sets $S_j$ containing the infinite and ramified places, the incomplete products $P_{m_j}^{S_j}$ continue holomorphically to $\re s>b_j$, where $b_j\ge0$ and $b_j=o(m_j)$.
+\item The genuine completed products $\A_{m_j}$ continue meromorphically to $\re s>1$ with $o(m_j)$ distinct poles in that half-plane (the count is finite for all sufficiently large $j$).
+\end{enumerate}
+Then $\pi$ is tempered at every place. Conversely, all-place temperedness gives both conditions with $b_j=1$ and no poles in $\re s>1$.
+\end{corollary}
+\begin{proof}
+Landau's lemma applied to (1) gives $a_{m_j}(S_j)\le b_j$. Since $\eta_f\le\Theta_{S_j^c}$ for every finite $S_j$, Lemma \ref{lem:abscissa} implies $2m_j\eta_f\le b_j$ and hence $\eta_f=0$. If $\Theta>0$, Theorem \ref{thm:isolated} contradicts (2): either infinitely many poles exist in $\re s>1$ or at least $dm_j/2$ do. Any claimed continuation agrees with the meromorphic product in the half-plane where the incomplete product converges, by uniqueness; these poles cannot be removed by choosing another continuation. Thus $\Theta=0$. The converse follows from the absolute-convergence bound and Theorem \ref{thm:global}.
+\end{proof}
+
+This criterion allows the sets of unmatched finite places to grow with the order of the Adams operation. It does not require that any one of the genuine completed products be holomorphic on a fixed half-plane, but does require control of their pole counts there. Mere meromorphic continuation, without that control, is insufficient for the argument. The separated-maximum theorem by itself gives $\Theta=\eta_f$ under condition (2); condition (1) is what forces the tail to vanish. A finite-order or bounded-degree assertion about a virtual representation cannot substitute for (2).
+
+\section{Hook compression and sufficient automorphic input}
+For an $n$-dimensional space $V$, a useful feature is that the Adams operation has the hook expansion
+\begin{equation}\label{eq:hook}
+ \psi_m V=\sum_{j=0}^{\min(n-1,m-1)}(-1)^j S_{(m-j,1^j)}V.
+\end{equation}
+For completeness, with $h_i,e_i$ the complete and elementary symmetric polynomials, the hook Jacobi--Trudi identity reads $s_{(a,1^j)}=\sum_{i=0}^j(-1)^i h_{a+i}e_{j-i}$. Summing with signs for $a=m-j$ gives $\sum_{r=0}^{m-1}(-1)^r(m-r)h_{m-r}e_r$, the power sum $p_m$, by the logarithmic derivative of $\sum_{d\geq0}h_d z^d=\prod_i(1-x_i z)^{-1}$. Hooks with more than $n$ rows vanish. This proves \eqref{eq:hook} via characters. The Weyl dimension formula for each hook has $n-1$ first-row factors $O_n(m)$ and all other factors bounded in terms of $n$. Consequently the sum of dimensions in \eqref{eq:hook} is $O_n(m^{n-1})$. Expanding the endomorphism construction gives at most $n^2$ signed pairs, of total unsigned dimension $O_n(m^{2n-2})$. The virtual dimension of $D_{m,v}$ itself is exactly $n^2$. This is not a claim of degree-$n^2$ analytic conductor or a bound on its growth; the signed presentation and its archimedean and ramified factors cannot be ignored.
+
+For $n=2$, \eqref{eq:hook} becomes, for $m\geq2$,
+\[
+ \psi_m V=\Sym^m V-(\det V)\otimes\Sym^{m-2}V.
+\]
+For $m=1$, $\A_1$ is the ordinary completed Rankin--Selberg product, with no poles in $\re s>1$. Corollary \ref{cor:criterion} recovers the elementary bound $1/2$, rather than the stronger known pointwise estimates.
+
+As an example of sufficient (unproved in general) input, suppose for each hook in \eqref{eq:hook} its transfer of $\pi$ is an isobaric sum of unitary cuspidal representations, with compatibility of the full local parameters at every place. Expand \eqref{eq:virt} using \eqref{eq:hook} at every place. Then $\A_m$ is a finite quotient of completed pairwise Rankin--Selberg functions of these constituents, up to nonvanishing conductor factors. The usual Rankin--Selberg holomorphy and nonvanishing in $\re s>1$ imply the same there for this quotient, including its denominator. Thus such transfers for an unbounded sequence of $m$ imply the conjecture. Existence of the transfers merely as nonunitary isobaric sums does not give this argument: real norm twists shift the possible pole and zero locations. Weak compatibility only outside a finite set also cannot establish equality of the completed virtual products.
+
+
+One can weaken the incomplete automorphic input further for Corollary \ref{cor:count}. It suffices for its first condition that $D_{m,v}$ itself, outside a finite set depending on $m$, be a signed sum of local parameters of finitely many unitary cuspidal automorphic representations (not necessarily the pairwise hook transfers). The resulting incomplete product is a quotient of ordinary incomplete standard $L$-functions, each holomorphic and nonzero in $\re s>1$, so $b_j=1$ works. Equivalently, the local signed support of such a transfer has real exponents at most $1/2$ in absolute value by the uniform unitary bound, whereas the nonzero extreme summand of $D_{m,v}$ has real exponent $-2m\theta_v$. At matched places this directly gives $\theta_v\le1/(4m)$. Neither weak signed transfer existence nor the second, genuine-completion pole-count condition is known in this generality. In particular a quotient of completed automorphic functions chosen to match only outside $S_j$ need not be the genuine completion and may have a different pole count.
+
+\section{Obstructions to closing the argument}
+The method reduces the problem to controlling the boundary of a sparse prime-power Dirichlet series together with its genuine local completion. The following limitations are essential.
+
+First, at unramified places the desired sparse series is exactly a rescaled subseries of the ordinary self Rankin--Selberg logarithm, selected by $m\mid k$ before rescaling. Positivity of the original series gives only $a_m(S)\leq m$ (Lemma \ref{lem:abscissa}); after division by $2m$ this is still the bound $1/2$. Known improvements on fixed-rank exponents do not make this bound sublinear as $m$ increases. Analytic continuation of a Dirichlet series does not, by itself, furnish analytic continuation of such a selected subseries. At an individual place one cannot argue that the power sums have no phase cancellations; the radius proof in Lemma \ref{lem:abscissa} is what actually removes this issue.
+
+Second, cyclic base change at an unramified place of residue degree $f$ raises $\alpha_i$ to $\alpha_i^f$ but changes $q$ to $q^f$. The normalized real exponent is unchanged, since $\log_{q^f}|\alpha_i^f|=\log_q|\alpha_i|$. Repeated base change therefore does not implement the needed Adams operation at fixed norm.
+
+Third, even controlling all incomplete products outside $S$ would not settle the exact all-place problem without further information about the omitted factors. The extreme local pole theorem addresses this issue for the proposed completion, but does not guarantee that this completion has the required continuation. For example, at a purely local level one may have complementary-series data with exponents $\pm t$ at one omitted place; no calculation involving only the other places sees this alteration. This is not an automorphic counterexample. Likewise, virtual local factors can have zeros, so directly applying ordinary positivity to every factor of \eqref{eq:completion} would be wrong. The proof of Theorem \ref{thm:global} specifically avoids that error.
+
+\section{Relation to prior work and remaining task}
+For $m=1$, the existence of the local extreme pole is precisely M\"uller--Speh \cite[Lemma 3.1]{ms}; their equation (3.1) also gives the symmetry of the real exponents with identical square-integrable blocks. Their Proposition 3.3 uses twisted Rankin--Selberg nonvanishing to turn this local pole into an all-place bound. The extension in Theorem \ref{thm:local} is to signed Adams parameters, with the squared-norm formula preventing cancellation. The periodic finite-factor step of Theorem \ref{thm:isolated} uses the known method in \cite[Proposition 2.1]{fprs}; the archimedean pole-count step uses the growing angular-weight separation specific to Adams operations. Langlands' tensor-power implication is classical; see Sarnak \cite{sarnak}. If arbitrary compatible tensor powers are available as sums of unitary cuspidal representations, a fixed upper bound on their local exponents forces the original exponent to vanish. More recently Getz, Hahn and Yao \cite{ghy}, especially Theorem 4.2 of their arXiv version, prove a conditional deduction at unramified finite places from weak Rankin--Selberg transfers of isobaric unitary type, and obtain such transfers from expected triple-product analytic properties. They also consider stable automorphy (signed differences). Their Theorem 4.2 uses the uniform bound for actual unramified eigenvalues of IU-type transfers; Definition 5.1 and Theorem 5.3 treat stable automorphy, not the required pole count for the genuine completed Adams products. The local signed-support observation above is the same elementary exponent-amplification mechanism in a virtual setting. The present note does not prove the required transfer hypotheses. Its proposed contribution is the positive extreme-pole formula at all places, the exact all-place boundary formula, and the separated-maximum pole-count theorem. The ingredients (Adams operations, character orthogonality, Landau's lemma, and local Langlands factors) are standard. A targeted literature search did not locate these exact combined statements; no priority claim is made. This revision has received an additional same-assistant skeptical proof audit, not an independent specialist review.
+
+The density approach is different. Lichtman--Pascadi \cite{lp}, published online 15 October 2026, and Pascadi--Thorner \cite{pt}, arXiv revision 6 December 2026, give increasingly strong control of exceptional representations in families. In particular the latter improves density bounds at finite places, including ramification. Such estimates are not a proof of zero exceptional exponents for an individual fixed representation. The 2020 claim by Unterberger \cite{unter} concerns rank-two Maass forms; the general conjecture is still treated as open by this literature. We do not audit that preprint here.
+
+\paragraph{Exact remaining gap.} For an arbitrary $\pi$, prove holomorphy of the specific $\A_{m_j}$ of \eqref{eq:completion} on $\re s>b_j$ for an unbounded sequence $m_j$, with $b_j=o(m_j)$. At finite unramified places this requires beating the linear-scale bound for the prime-power filtered positive series; at ramified and infinite places it requires the actual virtual local completion, not an arbitrarily chosen completion. The alternative from Corollary \ref{cor:count} is to establish a sublinear incomplete boundary even with varying exceptional sets, and a sublinear count of poles in $\re s>1$ for the genuine completed products. A possible next attack is to obtain such estimates for signed hook-pair products directly, without proving separate transfers. The polynomial-size hook presentation makes this a precise target, but provides no estimates by itself. The isolated-exception theorem shows why merely obtaining meromorphic continuation cannot close this route. No new unconditional numerical improvement of the Ramanujan exponent, no full proof, and no prize claim follows from this note.
+
+\paragraph{AI assistance.} OpenAI ChatGPT (normal Chat) substantially assisted with the research strategy, derivations, proof checking, literature search, writing, and subsequent skeptical revision of this note. The two email addresses above are contact bylines only. No external submission or publication was made.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{1pt}
+\bibitem{mathdb} MathDB, \emph{Generalized Ramanujan conjecture for GL(n)}, problem 405783, \url{https://mathdb.com/p/405783/generalized-ramanujan-conjecture-for-gl-n}; Justin Sun Prize MathDB cooperation pilot, JSP-001034, \url{https://github.com/TheJustinSunPrize/awards/blob/main/problems/mathdb-pilot.md}. Accessed 12 December 2026.
+\bibitem{sarnak} P. Sarnak, Notes on the generalized Ramanujan conjectures, in \emph{Harmonic Analysis, the Trace Formula, and Shimura Varieties}, Clay Math. Proc. 4, AMS, 2005, 659--685.
+\bibitem{bb} V. Blomer and F. Brumley, On the Ramanujan conjecture over number fields, \emph{Ann. of Math.} 174 (2011), 581--605. \href{https://doi.org/10.4007/annals.2011.174.1.18}{doi:10.4007/annals.2011.174.1.18}.
+\bibitem{lrs} W. Luo, Z. Rudnick and P. Sarnak, On the generalized Ramanujan conjecture for $\GL(n)$, Proc. Sympos. Pure Math. 66, Part 2 (1999), 301--310.
+\bibitem{ms} W. M\"uller and B. Speh, with an appendix by E. Lapid, Absolute convergence of the spectral side of the Arthur trace formula for $\GL_n$, \emph{Geom. Funct. Anal.} 14 (2004), 58--93, especially Section 3. \href{https://doi.org/10.1007/s00039-004-0452-0}{doi:10.1007/s00039-004-0452-0}.
+\bibitem{henniart} G. Henniart, Une preuve simple des conjectures de Langlands pour $\GL(n)$ sur un corps $p$-adique, \emph{Invent. Math.} 139 (2000), 439--455.
+\bibitem{at} M. Adrian and S. Takeda, On local $L$-factors for Archimedean $\GL(n)$, \emph{J. Algebra} 653 (2024), 133--155. \href{https://doi.org/10.1016/j.jalgebra.2024.05.004}{doi:10.1016/j.jalgebra.2024.05.004}.
+\bibitem{js} H. Jacquet and J. A. Shalika, On Euler products and the classification of automorphic representations I, \emph{Amer. J. Math.} 103 (1981), 499--558.
+\bibitem{jps} H. Jacquet, I. I. Piatetski-Shapiro and J. A. Shalika, Rankin--Selberg convolutions, \emph{Amer. J. Math.} 105 (1983), 367--464.
+\bibitem{fprs} D. W. Farmer, A. Pitale, N. C. Ryan and R. Schmidt, Multiplicity one for analytic $L$-functions and applications, \emph{Math. Proc. Cambridge Philos. Soc.} 181 (2026), 885--911; \href{https://arxiv.org/abs/1305.3972v2}{arXiv:1305.3972v2}, Proposition 2.1. \href{https://doi.org/10.1017/S0305004126102011}{doi:10.1017/S0305004126102011}.
+\bibitem{ghy} J. R. Getz, H. Hahn and H. Y. Yao, Triple product $L$-functions and the Ramanujan conjecture, \href{https://arxiv.org/abs/2509.14381}{arXiv:2509.14381} (2025), v1, especially Sections 3--5.
+\bibitem{lp} J. D. Lichtman and A. Pascadi, Density theorems for $\GL_n$ via Rankin--Selberg $L$-functions, \emph{J. Eur. Math. Soc.}, online first (15 October 2026). \href{https://doi.org/10.4171/JEMS/1823}{doi:10.4171/JEMS/1823}.
+\bibitem{pt} A. Pascadi and J. Thorner, Large sieves for $\GL_n$ and applications, \href{https://arxiv.org/abs/2508.14888v3}{arXiv:2508.14888v3}, 6 December 2026.
+\bibitem{unter} A. Unterberger, The Ramanujan--Petersson and Selberg conjectures for Maass forms, \href{https://arxiv.org/abs/2001.10956}{arXiv:2001.10956} (2020), claimed proof.
+\end{thebibliography}
+\end{document}
