@@ -22,11 +22,11 @@
 \newcommand{\one}{\mathbf 1}
 \title{Rightmost poles of virtual Adams--Rankin products\\and an all-place criterion for Ramanujan}
 \author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
-\date{12 December 2026 \quad\textbullet\quad Integrated positivity revision}
+\date{12 December 2026 \quad\textbullet\quad Integrated sparse-trace revision}
 \begin{document}
 \maketitle
 \begin{abstract}
-For a unitary cuspidal representation of $\GL_n$ over a number field, form a virtual local parameter by taking the $m$th Adams operation of its endomorphism parameter. At an unramified place the resulting Euler factor has roots $\alpha_i^m\overline{\alpha_j}^{\,m}$ and nonnegative logarithmic coefficients. At every place, including places with monodromy and the real and complex places, the rightmost possible real pole is an actual pole, at twice $m$ times the largest absolute Langlands exponent. Its order is a positive squared norm of a virtual compact-group character. We prove an exact formula for the boundary of holomorphy of the completed virtual product and show that its growth rate recovers the supremum of the local exponents. Only an unbounded subsequence of holomorphy bounds with sublinear boundary is needed for the full all-place Ramanujan conjecture. The virtual parameter has dimension $n^2$ and admits a hook-Schur presentation of total unsigned dimension polynomial in $m$ for fixed $n$. A further result separates isolated exceptional exponents from the finite-place tail: a maximal finite-place exception forces infinitely many poles on a vertical line, whereas an isolated maximal archimedean exception forces linearly many real poles for large $m$. This gives a two-part criterion permitting a sublinear number of poles and a varying set of omitted places. The finite-place logarithmic kernels are positive semidefinite even for mixed signed Adams parameters. An inertia coefficient-space projection, combined with ordinary Rankin--Selberg estimates, gives an unconditional density bound for the full Langlands exponent per specified extremal inertia constituent, including twists invisible to standard Euler factors. The required individual global bounds are not proved here.
+For a unitary cuspidal representation of $\GL_n$ over a number field, form a virtual local parameter by taking the $m$th Adams operation of its endomorphism parameter. At an unramified place the resulting Euler factor has roots $\alpha_i^m\overline{\alpha_j}^{\,m}$ and nonnegative logarithmic coefficients. At every place, including places with monodromy and the real and complex places, the rightmost possible real pole is an actual pole, at twice $m$ times the largest absolute Langlands exponent. Its order is a positive squared norm of a virtual compact-group character. We prove an exact formula for the boundary of holomorphy of the completed virtual product and show that its growth rate recovers the supremum of the local exponents. Only an unbounded subsequence of holomorphy bounds with sublinear boundary is needed for the full all-place Ramanujan conjecture. The virtual parameter has dimension $n^2$ and admits a hook-Schur presentation of total unsigned dimension polynomial in $m$ for fixed $n$. A further result separates isolated exceptional exponents from the finite-place tail: a maximal finite-place exception forces infinitely many poles on a vertical line, whereas an isolated maximal archimedean exception forces linearly many real poles for large $m$. This gives a two-part criterion permitting a sublinear number of poles and a varying set of omitted places. The finite-place logarithmic kernels are positive semidefinite even for mixed signed Adams parameters. An inertia coefficient-space projection, combined with ordinary Rankin--Selberg estimates, gives an unconditional density bound for the full Langlands exponent per specified extremal inertia constituent, including twists invisible to standard Euler factors. For compact inner forms we further construct positive block-translation tests for full local exponents, prove an explicit interval in which all nonidentity trace contributions vanish, and obtain a sparse signed-Gram moment and a block-sensitive level-density estimate, also with a fixed supercuspidal projector selecting cuspidal transfers. The required individual global bounds are not proved here.
 \end{abstract}
 
 \section{Scope and normalization}
@@ -394,6 +394,172 @@ A fixed $n$-dimensional inertia representation has at most $n$ distinct irreduci
 
 \paragraph{Limit of the argument for the exact conjecture.} The positive kernel and projection resolve the local sign and ramification difficulties in this family test. They do not resolve the individual problem. For a single fixed representation, the actual smoothed Rankin--Selberg matrix has a positive diagonal residue term of size $x$. Orthogonality of distinct cusp forms does not cancel that term. The upper bound for the isolated prime-power coefficient is consequently still of order $x$ up to small powers and logarithms; a subpower estimate for the projected prime-power Gram norm along suitable growing blocks would exclude a positive twist. This estimate is not proved by the smoothing argument. Nor does the family bound imply that the set is empty for a fixed conductor. A next analytic question is whether the \emph{sparse prime-power} Gram norm itself, rather than the norm of a sum over all ideals of size $x$, admits a stronger bound via local spectral projections or a trace formula. Such a bound must be obtained from actual cuspidal representations, not by positing the desired temperedness or arbitrary higher transfers. No improved universal numerical exponent and no archimedean analogue of the new density theorem are asserted.
 
+\section{Sparse positive trace tests on compact inner forms}\label{sec:sparse}
+The preceding smoothed estimates control many ideals at once. Here we construct a different positive test for a single prescribed local power. Its identity contribution is independent of the power, and on a compact inner form we give an explicit level-dependent interval in which the entire nonidentity contribution vanishes. This uses genuine representations only, not any automorphy of Adams operations. The restriction to compact inner forms and the length of the interval are essential.
+
+\subsection{A block translation detects a full local exponent}
+Let $K$ be a nonarchimedean local field, with uniformizer $\varpi$, integer ring $\mathcal O$, maximal ideal $\mathfrak p$ and residue cardinality $q$. Put $K_0=\GL_n(\mathcal O)$ and $J_c=1+\mathfrak p^c M_n(\mathcal O)$ for an integer $c\geq1$. Normalize Haar measure by $\operatorname{vol}(K_0)=1$ and write $v_c=\operatorname{vol}(J_c)$. Use convolution and the involution $h^\star(g)=\overline{h(g^{-1})}$. For $1\leq r<n$, let
+\[
+ t_r=\operatorname{diag}(\varpi I_r,I_{n-r}),\qquad D_r=r(n-r),\qquad
+ h_{r,L}=v_c^{-1}q^{-LD_r/2}\one_{J_ct_r^LJ_c}\quad(L\geq1).
+\]
+Write $e_J=v_c^{-1}\one_{J_c}$ and set $H_{0,0}(\pi)=\dim\pi^{J_c}$. For a unitary representation with finite-dimensional $J_c$ invariants put
+\[
+ H_{r,L}(\pi)=\tr\pi(h_{r,L}^\star*h_{r,L})
+             =\|\pi(h_{r,L})\|_{\mathrm{HS}}^2.
+\]
+The norm and trace are on the $J_c$ invariants; the test annihilates the orthogonal complement. In particular these are nonnegative real numbers.
+
+\begin{theorem}[Block translation witness]\label{thm:blocktranslation}
+For every $r,L$ as above,
+\begin{equation}\label{eq:sparseidentity}
+ (h_{r,L}^\star*h_{r,L})(1)=v_c^{-1}.
+\end{equation}
+Let $\pi$ be irreducible, generic and unitary, with $\pi^{J_c}\ne0$. If a rank-$r$ essentially square-integrable inducing block is $\tau|\det|^{-b}$, where $\tau$ is unitary and $b>0$, then $\pi(h_{r,L})$ has an eigenvalue of absolute value $q^{Lrb}$ and
+\begin{equation}\label{eq:blocklower}
+ H_{r,L}(\pi)\geq q^{2Lrb}.
+\end{equation}
+In particular, if $\theta(\pi)>0$, the bound holds for some $r$ with $b=\theta(\pi)$. These assertions also hold for the image of the groups and double cosets in $\mathrm{PGL}_n(K)$, for the representations lifted back to trivial-central-character representations of $\GL_n(K)$, with measures normalized on the projective groups.
+\end{theorem}
+\begin{proof}
+In the upper block unipotent group write $u(X)=\left(\begin{smallmatrix}I_r&X\\0&I_{n-r}\end{smallmatrix}\right)$. Block Gaussian elimination gives the factorization of $J_c$ into its upper unipotent, block diagonal, and lower unipotent subgroups in that order: the diagonal blocks are invertible over $\mathcal O$, and the off-diagonal blocks of the unipotent factors belong to $\mathfrak p^c$. The intersection $J_c\cap t_r^L J_c t_r^{-L}$ contains the diagonal and lower groups and replaces the upper group by the matrices with $X\in\mathfrak p^{c+L}M_{r,n-r}(\mathcal O)$. Indeed conjugation by $t_r^L$ multiplies the upper entries by $\varpi^L$, and the lower entries by $\varpi^{-L}$. Thus $J_ct_r^LJ_c$ is a disjoint union of $q^{LD_r}$ right $J_c$ cosets $u(X)t_r^LJ_c$ with $X$ running through the indicated additive quotient. Its volume is $q^{LD_r}v_c$. Equation \eqref{eq:sparseidentity} follows by integrating $|h_{r,L}|^2$.
+
+The generic classification for $\GL_n$ (Zelevinsky \cite[Theorem 9.7]{zelevinsky}) gives irreducible normalized induction from the essentially square-integrable blocks, in any ordering. In particular we can put the specified block first and use the upper parabolic $P=MU$ of type $(r,n-r)$, writing $\pi=\operatorname{Ind}_P^{\GL_n(K)}\sigma$ with $\sigma=\tau|\det|^{-b}\otimes\sigma_2$. Let $f$ be an induced-model function with $f(pg)=\delta_P(p)^{1/2}\sigma(p)f(g)$; the action is by right translation. Evaluation at 1 gives a surjective map from $\pi^{J_c}$ onto $\sigma^{J_c\cap M}$. For surjectivity, extend a vector $z$ in the latter space to the induced function supported on $PJ_c$ by $f(pj)=\delta_P(p)^{1/2}\sigma(p)z$. It is well-defined since $P\cap J_c$ projects into $M\cap J_c$ and has modulus one. The target is nonzero: by Iwasawa decomposition $\GL_n(K)=PK_0$ some nonzero $J_c$-fixed induced function is nonzero at an element of $K_0$, and its value there is fixed by $M\cap J_c$, by normality of $J_c$ in $K_0$.
+
+Since $\delta_P(t_r^L)=q^{-LD_r}$, the coset calculation gives
+\[
+ (\pi(h_{r,L})f)(1)
+ =q^{-LD_r/2}\sum_X f(u(X)t_r^L)
+ =\sigma(t_r^L)f(1).
+\]
+Here the action of $u(X)$ in the induction datum is trivial. The operator $\sigma(t_r^L)$ is the central character of the rank-$r$ block on $\varpi^L$, hence scalar of absolute value $q^{Lrb}$. Evaluation is therefore an equivariant nonzero quotient for this operator, which proves the eigenvalue assertion. The Hilbert--Schmidt norm of a finite-dimensional operator is at least the absolute value of any eigenvalue. The unitary symmetry of the block exponents ensures that a block of exponent $-\theta(\pi)$ exists if $\theta(\pi)>0$. This proves \eqref{eq:blocklower}. For the projective group, the intersection index is unchanged: if $j_1,j_2\in J_c$ satisfy $j_1=z t_r^Lj_2t_r^{-L}$ for a scalar $z$, determinants imply $|z|=1$, and comparison of the diagonal entries gives $z\equiv1\pmod{\mathfrak p^c}$. Thus the projective intersection is the image of the original intersection. The same coset, evaluation and norm calculations apply.
+\end{proof}
+
+\begin{corollary}[Sparse Gram domination]\label{cor:sparsegram}
+Write $C_{\pi,m}(k)=k[X^k]\log L(s,\psi_m\Phi\otimes\overline{\psi_m\Phi})$ for the diagonal of Theorem \ref{thm:gram} at a finite place. For a generic unitary $\pi$ with $\pi^{J_c}\ne0$ and $m,k\geq1$,
+\begin{equation}\label{eq:sparsedom}
+ 0\leq C_{\pi,m}(k)\leq n^2q^{2mk\theta(\pi)}
+ \leq n^2\left(H_{0,0}(\pi)+\sum_{r=1}^{n-1}H_{r,mk}(\pi)\right).
+\end{equation}
+\end{corollary}
+\begin{proof}
+The integral in \eqref{eq:gram} is a positive average, with kernel of mass one (the trivial-character coefficient is one). Each tempered Weil block is bounded and unitary on the compact $\mathrm{SU}(2)$ factor; hence $|\chi_{\psi_m\Phi}(\mathrm{Fr}^k h,u)|=|\chi_\Phi((\mathrm{Fr}^k h)^m,u^m)|\leq n q^{mk\theta(\pi)}$. This proves the first inequality pair. If $\theta=0$ use $H_{0,0}\geq1$; otherwise use the rank-$r$ witness of Theorem \ref{thm:blocktranslation} and $r\geq1$.
+\end{proof}
+
+There is no need to infer that a monodromy-dependent Bernstein-center eigenvalue is a full Langlands exponent. The test above acts directly on the fixed vectors of an actual induced module, and uses its central-character quotient before squaring. In particular negative coefficients in the Adams operation and cancellation of traces of different blocks cannot remove this witness. We do not claim that the square is the Hecke operator for the signed Adams character itself. It is a positive majorant of its diagonal Gram mass.
+
+\subsection{Exact trace in a level-dependent sparse window}
+Let $F$ be a number field and $D$ a central \emph{division} algebra of degree $n\geq2$ over $F$. Set $G=\mathrm{PGL}_1(D)$, so that $G(F)=D^\times/F^\times$. Its adelic quotient $\mathcal X=G(F)\backslash G(\mathbb A_F)$ is compact, by anisotropy. Use a fixed product Haar measure and denote its quotient volume by $\mathcal V$. Choose distinct finite split places $v,w$ of $D$. At $v$ use the preceding projective group conventions with residue cardinality $q=q_v$, and fix $J_c$. At $w$ use the projective principal congruence group $K_w(a)$ of positive integral depth $a$, and put $N=q_w^a$. At every other finite place $u$ fix a compact open $K_u$ whose adjoint action preserves a full integral lattice in $D\otimes_F F_u$; choose the usual hyperspecial group at almost all places. Such groups can be obtained from units of local maximal orders. Normalize the Haar measures to give the indicated maximal or fixed compact groups volume one. For any compact open $K'$ write $e_{K'}=\operatorname{vol}(K')^{-1}\one_{K'}$.
+
+Fix a nonzero smooth compactly supported $a_\infty$ on $\prod_{u\mid\infty}G(F_u)$ and set $f_\infty=a_\infty^\star*a_\infty$. For $r\geq1$ let $f_{v,r,L}=h_{r,L}^\star*h_{r,L}$ and also put $f_{v,0,0}=e_J$. Consider the product test
+\[
+ f=f_\infty\otimes f_{v,r,L}\otimes e_{K_w(a)}
+       \otimes\prod_{u\ne v,w,\ u\nmid\infty}e_{K_u}.
+\]
+For an irreducible automorphic representation $\Pi$ occurring in the discrete spectrum of $G$ let
+\begin{equation}\label{eq:sparseweight}
+ W_{\Pi,a}=\operatorname{mult}(\Pi)\tr\Pi_\infty(f_\infty)
+  \dim\Pi_w^{K_w(a)}\prod_{u\ne v,w,\ u\nmid\infty}\dim\Pi_u^{K_u}.
+\end{equation}
+These weights are nonnegative; a zero factor makes the weight zero. We use actual unitary representations on the compact quotient, not a conjectural lift. Let $d_*$ be the smallest prime divisor of $n$ and put
+\[
+ E_*=n^2(1-1/d_*),\qquad A_a=\mathcal V f_\infty(1)v_c^{-1}\operatorname{vol}(K_w(a))^{-1}.
+\]
+At a split place $\operatorname{vol}(K_w(a))^{-1}=|\mathrm{PGL}_n(\mathcal O_w/\mathfrak p_w^a)|\asymp N^{n^2-1}$, by reduction and the successive congruence quotients of dimension $n^2-1$. In particular $A_a\asymp v_c^{-1}N^{n^2-1}$ with constants independent of $L,a$.
+
+\begin{theorem}[Exact compact sparse trace]\label{thm:compacttrace}
+There is a constant $C_\infty\geq1$, depending only on the fixed archimedean support and $n,F,D$, such that if
+\begin{equation}\label{eq:cutoff}
+ C_\infty q^{2LD_r}<N^{E_*},
+\end{equation}
+then every nonidentity rational element contributes zero to the geometric trace of $f$. Consequently
+\begin{equation}\label{eq:exacttrace}
+ \sum_{\Pi} W_{\Pi,a}H_{r,L}(\Pi_v)=A_a.
+\end{equation}
+For the test $(r,L)=(0,0)$ the same conclusion holds with $q^{2LD_r}$ replaced by 1. The trace identity is for the full compact automorphic spectrum, including representations whose transfer is not cuspidal.
+\end{theorem}
+\begin{proof}
+We first give a uniform arithmetic bound for the support, including nonregular elements. If $1\ne\gamma\in G(F)$, represent it by $x\in D^\times$. This is possible because the scalar group is $\mathbb G_m$ (Hilbert's theorem 90). The field $F[x]$ has degree $d>1$ dividing $n$: after splitting $D$, the reduced characteristic polynomial of $x$ is its irreducible minimal polynomial raised to the power $n/d$ (the Galois-conjugate roots have equal multiplicities). In characteristic zero these $d$ roots are distinct. The eigenvalues of $\operatorname{Ad}(\gamma)$ on the $n^2$-dimensional vector space $D$ are the ratios of the $n$ roots counted with multiplicity. Exactly $n^2/d$ of these ratios equal 1. Write $j=n^2(1-1/d)\geq E_*$, and let $B(\gamma)\in F^\times$ be the product of the $j$ nonzero eigenvalues of $\operatorname{Ad}(\gamma)-1$. This is, up to sign, the nonzero coefficient of lowest degree of its characteristic polynomial. It is a rational conjugacy invariant, independent of the scalar lift.
+
+Suppose $\gamma$ is locally conjugate into the support of every local test. At $w$ the adjoint action of an element in $K_w(a)$ differs from the identity by a matrix with entries in $\mathfrak p_w^a$ on $M_n(\mathcal O_w)$: a lift can be taken congruent to the identity there, and the inverse has the same property. Thus the nonzero coefficient of degree $n^2-j$ is divisible by $\mathfrak p_w^{aj}$. With normalized local absolute values this gives $|B(\gamma)|_w\leq N^{-j}$. At the other finite places except $v$, the adjoint integral-lattice condition gives $|B(\gamma)|_u\leq1$. At the archimedean places the product of the absolute values of these coefficients is bounded by a fixed $C_\infty$, by compactness of the support and finiteness of the list of coefficient functions. All statements are conjugacy-invariant.
+
+At $v$ a lift of a support element of the convolution square belongs to
+\[
+ J_ct_r^{-L}J_ct_r^LJ_c\ \subset\ K_0t_r^{-L}K_0t_r^LK_0.
+\]
+Such a lift $g$ has determinant of absolute value one. Write the ordered real numbers $s_1\geq\cdots\geq s_n$ for the base-$q$ logarithms of the absolute values of its eigenvalues, in an algebraic closure; their sum is zero. For the exterior powers the integral group $K_0$ has operator norm one in the standard nonarchimedean sup norms. The factors $t_r^{-L}$ and $t_r^L$ have $k$th exterior-power norms $q^{L\min(k,r)}$ and $q^{-L\max(0,k-(n-r))}$. The absolute value of each eigenvalue of an operator is at most its sup norm, also after extending the field. It follows that for $1\leq k<n$,
+\[
+ S_k=\sum_{i\leq k}s_i\leq L\min(k,r,n-r,n-k).
+\]
+For $i<j$ with distinct eigenvalues $\lambda_i,\lambda_j$, the absolute value of the pair $(\lambda_i/\lambda_j-1)(\lambda_j/\lambda_i-1)$ is at most $q^{s_i-s_j}$, by the ultrametric inequality. Equal pairs are omitted from $B(\gamma)$ and contribute the bound 1, since then $s_i=s_j$. Therefore
+\[
+ |B(\gamma)|_v\leq q^{\sum_{i<j}(s_i-s_j)}
+ =q^{2\sum_{k=1}^{n-1}S_k}\leq q^{2Lr(n-r)}.
+\]
+The last sum of minima equals $r(n-r)$; for example when $r\leq n-r$, the sequence increases from 1 to $r$, is constant up to $n-r$, and then decreases to 1. The case $r>n-r$ is symmetric. For $e_J$ the same bound is 1. Combining all places gives
+\[
+ 1=\prod_u|B(\gamma)|_u\leq C_\infty q^{2LD_r}N^{-j}<1
+\]
+under \eqref{eq:cutoff}, a contradiction. Thus no nonidentity rational element is conjugate into the support of the product test. This argument requires neither regular semisimplicity nor a bound on individual nonidentity orbital integrals.
+
+For completeness, the compact trace formula here is just the integral of the diagonal of the kernel $\sum_{\gamma\in G(F)}f(x^{-1}\gamma y)$. It applies to the positive convolution square of the product of $a_\infty$, $h_{r,L}$ (or $e_J$), and the normalized characteristic functions of the other compact subgroups. Compactness of the quotient and compact support make the kernel sum for that product locally finite and bounded on compact representatives, so its operator is Hilbert--Schmidt. The convolution square is trace class, and its trace is the integral of the diagonal, equivalently the squared Hilbert--Schmidt norm of the original operator. The discrete spectral decomposition evaluates this trace as the sum in \eqref{eq:exacttrace}. There is no continuous or truncation term. By the support calculation the kernel on the diagonal is exactly $f(1)$, and its integral is $\mathcal V f(1)=A_a$ by \eqref{eq:sparseidentity}. This proves \eqref{eq:exacttrace}.
+\end{proof}
+
+\subsection{Sparse signed moments and block-sensitive level density}
+Restrict now to any finite subfamily $\mathcal S$ of the above $\Pi$ whose global Jacquet--Langlands transfers $\pi$ to $\GL_n(\mathbb A_F)$ are cuspidal and whose local components have $\Pi_v^{J_c}\ne0$. The established inner-form correspondence of Badulescu--Renard \cite[Theorem 18.1]{br} agrees at split places. Thus $\Pi_v=\pi_v$ after pullback to $\GL_n(F_v)$, and these components are generic unitary. We use only this established transfer; there is no higher tensor transfer. In particular the results are not asserted for every cuspidal representation of $\GL_n$.
+
+\begin{corollary}[Uniform sparse moment in the compact window]\label{cor:sparsemoment}
+If $C_\infty q^{2mk\lfloor n^2/4\rfloor}<N^{E_*}$, then
+\begin{equation}\label{eq:sparsemoment}
+ \sum_{\Pi\in\mathcal S}W_{\Pi,a}C_{\pi_v,m}(k)\leq n^3 A_a.
+\end{equation}
+For the signed logarithmic Gram matrix $C^{(m)}(k)$ on this family, the positive-semidefinite matrix obtained by multiplying its $ij$ entry by $W_{\Pi_i,a}^{1/2}W_{\Pi_j,a}^{1/2}$ has operator norm at most $n^3A_a$.
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:sparsedom} with $L=mk$, and bound each of its $n$ nonnegative spectral sums by the full trace in Theorem \ref{thm:compacttrace}. The displayed cutoff implies the required condition for all $r$. Weighting a Gram matrix by diagonal congruence preserves positive semidefiniteness; its operator norm is at most its trace, which is precisely the sum bounded above. No estimate over all ideals of comparable norm is used.
+\end{proof}
+
+\begin{corollary}[Block-sensitive level-density saving]\label{cor:blockdensity}
+For $0<b<1/2$, let $\mathcal E_r(b)$ consist of members of $\mathcal S$ whose $v$-component has a rank-$r$ essentially square-integrable block of real twist $-b'$ with $b'\geq b$. For fixed local groups and fixed archimedean test, uniformly in $a$ and $b$,
+\begin{equation}\label{eq:blockdensity}
+ \sum_{\Pi\in\mathcal E_r(b)} W_{\Pi,a}
+ \ll v_c^{-1}N^{n^2-1-E_*b/(n-r)}.
+\end{equation}
+Consequently the corresponding weighted sum for $\theta(\pi_v)\geq b$ is
+\begin{equation}\label{eq:fulldensity}
+ \ll v_c^{-1}N^{n^2-1-E_*b/(n-1)}.
+\end{equation}
+If $n$ is prime the saving in the exponent in \eqref{eq:fulldensity} is $nb$. The bounds also apply to the nonnegative sums over all such transfers. Constants may depend on the fixed data, including $v,w,F,D$ and the archimedean test, not on $a,b$.
+\end{corollary}
+\begin{proof}
+For sufficiently large $N$ take $L=\left\lfloor (E_*\log N-\log C_\infty)/(2D_r\log q)\right\rfloor-1$. Then $L\geq1$ and the cutoff is strict. In the spectral sum \eqref{eq:exacttrace}, each member of $\mathcal E_r(b)$ contributes at least $W_{\Pi,a}q^{2Lrb}$ by \eqref{eq:blocklower}. The factor $q^{2Lrb}$ is bounded below by a fixed positive multiple of $N^{E_* b/(n-r)}$, uniformly for $0<b<1/2$. The identity cost gives \eqref{eq:blockdensity}. Unitary symmetry ensures that a negative block of exponent $-\theta$ exists; sum the bounds over $r$ to obtain \eqref{eq:fulldensity}. When $n$ is prime, $E_*=n(n-1)$. For the finitely many excluded small levels the (finite, possibly non-diagonal-only) trace with $e_J$ bounds the weighted sum and a change of constant suffices. Monotone convergence for nonnegative sums removes the finite-family restriction.
+\end{proof}
+
+The estimate is a weighted density statement. It bounds unweighted counts on subfamilies with a uniform positive lower bound on $\tr\Pi_\infty(f_\infty)$ and with nonzero other fixed-vector factors. It does not assume or prove a lower bound on the total number of cuspidal transfers. Relative to the exact identity scale $A_a$, the exceptional weighted mass tends to zero if $b\log N\to\infty$. Unlike a test of the ordinary standard Euler factor, this conclusion sees full Langlands exponents at the fixed split finite target even when they are invisible to the inertia invariants of the standard parameter.
+
+\subsection{A genuine cuspidal projector at one fixed place}
+The compact trace can be restricted to a purely cuspidal transfer family without introducing an additional level cost depending on $L$ or $a$. Choose a third split finite place $u_0\ne v,w$, and an irreducible unitary supercuspidal representation $\sigma$ of $G(F_{u_0})=\mathrm{PGL}_n(F_{u_0})$. Let $z$ be a smooth unit vector and let $d_\sigma>0$ be its formal degree for the fixed Haar measure. With inner products linear in the first argument set
+\[
+ p_\sigma(g)=d_\sigma\langle\sigma(g^{-1})z,z\rangle.
+\]
+This is smooth and compactly supported because the representation is supercuspidal and the center has already been divided out. Replace $e_{K_{u_0}}$ in the product test by $p_\sigma$.
+
+\begin{corollary}[Cuspidal sparse trace with a fixed local type]\label{cor:sparseprojector}
+For this modified test, the exact trace formula \eqref{eq:exacttrace} holds with $A_a$ replaced by $d_\sigma A_a$, $C_\infty$ replaced by a fixed constant $C_{\infty,\sigma}\geq1$, and the weights \eqref{eq:sparseweight} modified by replacing the factor at $u_0$ by $\one_{\Pi_{u_0}\simeq\sigma}$. Every representation with nonzero weight has a cuspidal transfer to $\GL_n$. Both Corollaries \ref{cor:sparsemoment} and \ref{cor:blockdensity} hold with these modified constants and weights.
+\end{corollary}
+\begin{proof}
+Schur orthogonality for the square-integrable representation $\sigma$ shows that $p_\sigma=p_\sigma^\star=p_\sigma*p_\sigma$ and $\sigma(p_\sigma)$ is the rank-one orthogonal projection onto $\CC z$. For clarity, orthogonality between different representations is not being presumed for a general unitary dual. Indeed the span of left translates of $p_\sigma$ is the irreducible smooth representation $\sigma$: the functions are of the form $d_\sigma\langle\sigma(g^{-1})y,z\rangle$ for $y$ in the span of the orbit of $z$, and the coefficient map is injective by irreducibility. If an irreducible unitary smooth representation $\eta$ has $\eta(p_\sigma)\ne0$, choose a vector $y_0$ on which it is nonzero. The map from that translate span to $\eta$ given by $p\mapsto\eta(p)y_0$ is equivariant, since $\eta(L_xp)=\eta(x)\eta(p)$. It is nonzero and proves $\eta\simeq\sigma$. Thus this is a positive genuine spectral projector and its trace is 1 on $\sigma$, 0 otherwise.
+
+For the support proof of Theorem \ref{thm:compacttrace}, at $u_0$ replace the integral-lattice bound 1 by a fixed upper bound for the absolute values of the finitely many coefficient functions of $\operatorname{Ad}(g)-1$ on the compact support of $p_\sigma$. Enlarge $C_\infty$ by the maximum of 1 and this bound. The product-formula contradiction is unchanged, as is the proof of the trace formula: the projector itself is a convolution square. Its identity value is $d_\sigma$, giving the new identity cost. Finally the Jacquet--Langlands transfer is discrete and agrees with $\sigma$ at the split place $u_0$. The residual-spectrum classification of M\oe glin--Waldspurger \cite{mw} expresses every noncuspidal discrete representation of $\GL_n$ locally as a constituent of proper parabolic induction, so none can have a supercuspidal local component. Hence all nonzero-weight transfers are cuspidal. The two moment and density proofs use only nonnegative spectral terms and the trace identity, and apply verbatim with these replacements.
+\end{proof}
+
+This projection removes, in particular, the trivial representation, which otherwise contributes $H_{r,L}=q^{LD_r}$ whenever its fixed weight is nonzero. One cannot expect a subexponential total trace in $L$ at fixed level on the entire compact spectrum when this term is present. The projection resolves that particular spectral issue, but does not extend the rational support window. The weight of a fixed representation of the selected type must still be compared with the trace cost at increasing moment lengths.
+
+\paragraph{Prior work and limitations of the window.}
+The use of convolution squares, normalized parabolic induction, principal congruence levels and compact trace formulae is classical. In particular strong density estimates in principal congruence families, and transfer to certain compact inner forms, already follow from Assing--Blomer--Nelson \cite{abn}; see also the earlier higher-rank density work \cite{blomerdensity} and the survey \cite{blomericm}. Their results in overlapping spherical settings can be substantially sharper. No claim is made here to an improvement of those general density exponents or of any established individual Ramanujan bound. The contribution of this section is the explicit block witness for arbitrary ramified generic components, its connection to the signed logarithmic Gram mass, and the uniform nonregular-safe rational coefficient calculation giving an exact diagonal-only range for this particular test. We did not locate this combined assertion in the targeted literature check, which was not exhaustive.
+
+The range grows logarithmically in $N$, but the identity contribution grows as $N^{n^2-1}$. For a fixed exceptional $\Pi$, even a weight bounded below by a fixed positive constant only gives the estimate $2Lrb\log q\leq(n^2-1)\log N+O(1)$ in this window. Inserting its maximal allowed $L$ leads to the weak bound $b\leq(n^2-1)(n-r)/E_*$, not an improvement on $1/2$. At fixed level the window is finite. Taking higher powers after increasing the level does not force $b=0$. This is precisely where the diagonal and off-diagonal cost balance fails for an individual representation. Beyond the cutoff one must estimate or cancel the nonidentity trace, and on noncompact quotients one must also deal with the continuous and truncation terms. A projection onto a subspace commuting with the local action preserves spectral positivity, but its geometric expansion need not have the nonnegative termwise bounds of the original test. The theorem provides no such projected trace estimate beyond the stated window.
+
 \section{Hook compression and sufficient automorphic input}
 For an $n$-dimensional space $V$, a useful feature is that the Adams operation has the hook expansion
 \begin{equation}\label{eq:hook}
@@ -422,11 +588,11 @@ Second, cyclic base change at an unramified place of residue degree $f$ raises $
 Third, even controlling all incomplete products outside $S$ would not settle the exact all-place problem without further information about the omitted factors. The extreme local pole theorem addresses this issue for the proposed completion, but does not guarantee that this completion has the required continuation. For example, at a purely local level one may have complementary-series data with exponents $\pm t$ at one omitted place; no calculation involving only the other places sees this alteration. This is not an automorphic counterexample. Likewise, virtual local factors can have zeros; the finite-place logarithmic Gram identity in Theorem \ref{thm:gram} gives positivity despite these zeros, but does not control the archimedean gamma factors or establish global continuation. The proof of Theorem \ref{thm:global} specifically avoids assuming continuation or nonvanishing of arbitrary signed products.
 
 \section{Relation to prior work and remaining task}
-For $m=1$, the existence of the local extreme pole is precisely M\"uller--Speh \cite[Lemma 3.1]{ms}; their equation (3.1) also gives the symmetry of the real exponents with identical square-integrable blocks. Their Proposition 3.3 uses twisted Rankin--Selberg nonvanishing to turn this local pole into an all-place bound. The extension in Theorem \ref{thm:local} is to signed Adams parameters, with the squared-norm formula preventing cancellation. The periodic finite-factor step of Theorem \ref{thm:isolated} uses the known method in \cite[Proposition 2.1]{fprs}; the archimedean pole-count step uses the growing angular-weight separation specific to Adams operations. Langlands' tensor-power implication is classical; see Sarnak \cite{sarnak}. If arbitrary compatible tensor powers are available as sums of unitary cuspidal representations, a fixed upper bound on their local exponents forces the original exponent to vanish. More recently Getz, Hahn and Yao \cite{ghy}, especially Theorem 4.2 of their arXiv version, prove a conditional deduction at unramified finite places from weak Rankin--Selberg transfers of isobaric unitary type, and obtain such transfers from expected triple-product analytic properties. They also consider stable automorphy (signed differences). Their Theorem 4.2 uses the uniform bound for actual unramified eigenvalues of IU-type transfers; Definition 5.1 and Theorem 5.3 treat stable automorphy, not the required pole count for the genuine completed Adams products. The local signed-support observation above is the same elementary exponent-amplification mechanism in a virtual setting. The present note does not prove the required transfer hypotheses. Its proposed contributions are the positive extreme-pole formula at all places, the exact all-place boundary formula, the separated-maximum pole-count theorem, and the finite signed Gram identity and inertia-projected density theorem in Sections \ref{sec:psd}--\ref{sec:density}. The ingredients (Adams operations, character orthogonality, Landau's lemma, and local Langlands factors) are standard. A targeted literature search did not locate these exact combined statements; no priority claim is made. This revision has received an additional same-assistant skeptical proof audit, not an independent specialist review.
+For $m=1$, the existence of the local extreme pole is precisely M\"uller--Speh \cite[Lemma 3.1]{ms}; their equation (3.1) also gives the symmetry of the real exponents with identical square-integrable blocks. Their Proposition 3.3 uses twisted Rankin--Selberg nonvanishing to turn this local pole into an all-place bound. The extension in Theorem \ref{thm:local} is to signed Adams parameters, with the squared-norm formula preventing cancellation. The periodic finite-factor step of Theorem \ref{thm:isolated} uses the known method in \cite[Proposition 2.1]{fprs}; the archimedean pole-count step uses the growing angular-weight separation specific to Adams operations. Langlands' tensor-power implication is classical; see Sarnak \cite{sarnak}. If arbitrary compatible tensor powers are available as sums of unitary cuspidal representations, a fixed upper bound on their local exponents forces the original exponent to vanish. More recently Getz, Hahn and Yao \cite{ghy}, especially Theorem 4.2 of their arXiv version, prove a conditional deduction at unramified finite places from weak Rankin--Selberg transfers of isobaric unitary type, and obtain such transfers from expected triple-product analytic properties. They also consider stable automorphy (signed differences). Their Theorem 4.2 uses the uniform bound for actual unramified eigenvalues of IU-type transfers; Definition 5.1 and Theorem 5.3 treat stable automorphy, not the required pole count for the genuine completed Adams products. The local signed-support observation above is the same elementary exponent-amplification mechanism in a virtual setting. The present note does not prove the required transfer hypotheses. Its proposed contributions are the positive extreme-pole formula at all places, the exact all-place boundary formula, the separated-maximum pole-count theorem, the finite signed Gram identity and inertia-projected density theorem in Sections \ref{sec:psd}--\ref{sec:density}, and the sparse positive trace construction and its exact level window in Section \ref{sec:sparse}. The ingredients (Adams operations, character orthogonality, Landau's lemma, and local Langlands factors) are standard. A targeted literature search did not locate these exact combined statements; no priority claim is made. This revision has received an additional same-assistant skeptical proof audit, not an independent specialist review.
 
 The density approach is different. Lichtman--Pascadi \cite{lp}, published online 15 October 2026, and Pascadi--Thorner \cite{pt}, arXiv revision 6 December 2026, give increasingly strong control of exceptional representations in families. In particular the latter improves density bounds for standard Euler-factor roots at finite places, including ramification. The present extension detects full exponents per specified inertia constituent, using their ordinary analytic estimates. These density results are not a proof of zero exceptional exponents for an individual fixed representation. The 2020 claim by Unterberger \cite{unter} concerns rank-two Maass forms; the general conjecture is still treated as open by this literature. We do not audit that preprint here.
 
-\paragraph{Exact remaining gap.} For an arbitrary $\pi$, prove holomorphy of the specific $\A_{m_j}$ of \eqref{eq:completion} on $\re s>b_j$ for an unbounded sequence $m_j$, with $b_j=o(m_j)$. At finite unramified places this requires beating the linear-scale bound for the prime-power filtered positive series; at ramified and infinite places it requires the actual virtual local completion, not an arbitrarily chosen completion. The alternative from Corollary \ref{cor:count} is to establish a sublinear incomplete boundary even with varying exceptional sets, and a sublinear count of poles in $\re s>1$ for the genuine completed products. The new finite-place Gram comparison gives positive tests but controls them at rescaled prime-power lengths. A distinct next attack is to bound sparse projected prime-power norms for actual cuspidal representations, avoiding the diagonal residue main term of the broad smoothing estimate. The polynomial-size hook presentation and positivity alone provide no such bound. The isolated-exception theorem shows why merely obtaining meromorphic continuation cannot close this route. No new unconditional numerical improvement of the Ramanujan exponent, no full proof, and no prize claim follows from this note.
+\paragraph{Exact remaining gap.} For an arbitrary $\pi$, prove holomorphy of the specific $\A_{m_j}$ of \eqref{eq:completion} on $\re s>b_j$ for an unbounded sequence $m_j$, with $b_j=o(m_j)$. At finite unramified places this requires beating the linear-scale bound for the prime-power filtered positive series; at ramified and infinite places it requires the actual virtual local completion, not an arbitrarily chosen completion. The alternative from Corollary \ref{cor:count} is to establish a sublinear incomplete boundary even with varying exceptional sets, and a sublinear count of poles in $\re s>1$ for the genuine completed products. The new finite-place Gram comparison gives positive tests but controls them at rescaled prime-power lengths. Section \ref{sec:sparse} bounds sparse prime-power norms on genuine compact-inner-form families without the diagonal residue main term of the broad smoothing estimate. The exact trace has a bounded-in-length local diagonal but a level cost: its vanishing range is logarithmic in that level. The distinct next attack is to extend sparse spectral projection beyond that range with a quantitative nonidentity estimate and a retained target weight; controlling the trace subexponentially in the power length would be necessary for this witness to force a fixed exponent to zero. The polynomial-size hook presentation and positivity alone provide no such bound. The isolated-exception theorem shows why merely obtaining meromorphic continuation cannot close this route. No new unconditional numerical improvement of the Ramanujan exponent, no full proof, and no prize claim follows from this note.
 
 \paragraph{AI assistance.} OpenAI ChatGPT (normal Chat) substantially assisted with the research strategy, derivations, proof checking, literature search, writing, and subsequent skeptical revision of this note. The two email addresses above are contact bylines only. No external submission or publication was made.
 
@@ -446,5 +612,12 @@ The density approach is different. Lichtman--Pascadi \cite{lp}, published online
 \bibitem{lp} J. D. Lichtman and A. Pascadi, Density theorems for $\GL_n$ via Rankin--Selberg $L$-functions, \emph{J. Eur. Math. Soc.}, online first (15 October 2026). \href{https://doi.org/10.4171/JEMS/1823}{doi:10.4171/JEMS/1823}.
 \bibitem{pt} A. Pascadi and J. Thorner, Large sieves for $\GL_n$ and applications, \href{https://arxiv.org/abs/2508.14888v3}{arXiv:2508.14888v3}, 6 December 2026.
 \bibitem{unter} A. Unterberger, The Ramanujan--Petersson and Selberg conjectures for Maass forms, \href{https://arxiv.org/abs/2001.10956}{arXiv:2001.10956} (2020), claimed proof.
+
+\bibitem{zelevinsky} A. V. Zelevinsky, Induced representations of reductive $p$-adic groups. II. On irreducible representations of $\GL(n)$, \emph{Ann. Sci. Ecole Norm. Sup.} (4) 13 (1980), 165--210, especially Theorem 9.7. \href{https://doi.org/10.24033/asens.1379}{doi:10.24033/asens.1379}.
+\bibitem{mw} C. M\oe glin and J.-L. Waldspurger, Le spectre r\'esiduel de $\GL(n)$, \emph{Ann. Sci. Ecole Norm. Sup.} (4) 22 (1989), 605--674. \href{https://doi.org/10.24033/asens.1595}{doi:10.24033/asens.1595}.
+\bibitem{br} A. I. Badulescu and D. Renard, Unitary dual of $\GL(n)$ at archimedean places and global Jacquet--Langlands correspondence, \emph{Compos. Math.} 146 (2010), 1115--1164, Theorem 18.1. \href{https://doi.org/10.1112/S0010437X10004707}{doi:10.1112/S0010437X10004707}.
+\bibitem{abn} E. Assing, V. Blomer and P. D. Nelson, Local analysis of the Kuznetsov formula and the density conjecture, \emph{J. Math. Pures Appl.} 214 (2026), 103954. \href{https://doi.org/10.1016/j.matpur.2026.103954}{doi:10.1016/j.matpur.2026.103954}; \href{https://arxiv.org/abs/2404.05561}{arXiv:2404.05561}.
+\bibitem{blomerdensity} V. Blomer, Density theorems for $\GL(n)$, \emph{Invent. Math.} 232 (2023), 683--711. \href{https://doi.org/10.1007/s00222-022-01172-3}{doi:10.1007/s00222-022-01172-3}.
+\bibitem{blomericm} V. Blomer, Automorphic density theorems and applications, \emph{Proceedings of the International Congress of Mathematicians 2026}, vol. 3, 342--355. \href{https://doi.org/10.1137/25M1794905}{doi:10.1137/25M1794905}.
 \end{thebibliography}
 \end{document}
