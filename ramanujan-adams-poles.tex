@@ -22,11 +22,11 @@
 \newcommand{\one}{\mathbf 1}
 \title{Rightmost poles of virtual Adams--Rankin products\\and an all-place criterion for Ramanujan}
 \author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
-\date{12 December 2026 \quad\textbullet\quad Revised research note}
+\date{12 December 2026 \quad\textbullet\quad Integrated positivity revision}
 \begin{document}
 \maketitle
 \begin{abstract}
-For a unitary cuspidal representation of $\GL_n$ over a number field, form a virtual local parameter by taking the $m$th Adams operation of its endomorphism parameter. At an unramified place the resulting Euler factor has roots $\alpha_i^m\overline{\alpha_j}^{\,m}$ and nonnegative logarithmic coefficients. At every place, including places with monodromy and the real and complex places, the rightmost possible real pole is an actual pole, at twice $m$ times the largest absolute Langlands exponent. Its order is a positive squared norm of a virtual compact-group character. We prove an exact formula for the boundary of holomorphy of the completed virtual product and show that its growth rate recovers the supremum of the local exponents. Only an unbounded subsequence of holomorphy bounds with sublinear boundary is needed for the full all-place Ramanujan conjecture. The virtual parameter has dimension $n^2$ and admits a hook-Schur presentation of total unsigned dimension polynomial in $m$ for fixed $n$. A further result separates isolated exceptional exponents from the finite-place tail: a maximal finite-place exception forces infinitely many poles on a vertical line, whereas an isolated maximal archimedean exception forces linearly many real poles for large $m$. This gives a two-part criterion permitting a sublinear number of poles and a varying set of omitted places. The needed global analytic input is not proved here; this is a local noncancellation result and conditional reduction, not a solution of the conjecture.
+For a unitary cuspidal representation of $\GL_n$ over a number field, form a virtual local parameter by taking the $m$th Adams operation of its endomorphism parameter. At an unramified place the resulting Euler factor has roots $\alpha_i^m\overline{\alpha_j}^{\,m}$ and nonnegative logarithmic coefficients. At every place, including places with monodromy and the real and complex places, the rightmost possible real pole is an actual pole, at twice $m$ times the largest absolute Langlands exponent. Its order is a positive squared norm of a virtual compact-group character. We prove an exact formula for the boundary of holomorphy of the completed virtual product and show that its growth rate recovers the supremum of the local exponents. Only an unbounded subsequence of holomorphy bounds with sublinear boundary is needed for the full all-place Ramanujan conjecture. The virtual parameter has dimension $n^2$ and admits a hook-Schur presentation of total unsigned dimension polynomial in $m$ for fixed $n$. A further result separates isolated exceptional exponents from the finite-place tail: a maximal finite-place exception forces infinitely many poles on a vertical line, whereas an isolated maximal archimedean exception forces linearly many real poles for large $m$. This gives a two-part criterion permitting a sublinear number of poles and a varying set of omitted places. The finite-place logarithmic kernels are positive semidefinite even for mixed signed Adams parameters. An inertia coefficient-space projection, combined with ordinary Rankin--Selberg estimates, gives an unconditional density bound for the full Langlands exponent per specified extremal inertia constituent, including twists invisible to standard Euler factors. The required individual global bounds are not proved here.
 \end{abstract}
 
 \section{Scope and normalization}
@@ -243,6 +243,157 @@ Landau's lemma applied to (1) gives $a_{m_j}(S_j)\le b_j$. Since $\eta_f\le\Thet
 
 This criterion allows the sets of unmatched finite places to grow with the order of the Adams operation. It does not require that any one of the genuine completed products be holomorphic on a fixed half-plane, but does require control of their pole counts there. Mere meromorphic continuation, without that control, is insufficient for the argument. The separated-maximum theorem by itself gives $\Theta=\eta_f$ under condition (2); condition (1) is what forces the tail to vanish. A finite-order or bounded-degree assertion about a virtual representation cannot substitute for (2).
 
+\section{Positive kernels for signed parameters at finite places}\label{sec:psd}
+The logarithmic coefficients of the ordinary Rankin--Selberg products form positive-semidefinite matrices, including at ramified places; see Lichtman--Pascadi \cite[Proposition 4.4]{lp} and Pascadi--Thorner \cite[Lemma 4.6 and Appendix A]{pt}. We give a character-integral proof that extends this to arbitrary signed parameters, and then use its inertia projections to count full Langlands exponents. No global automorphy of the signed parameters is used.
+
+Fix a finite local field $K=F_v$, write $q=q_v$, let $I$ be inertia, and let $\mathrm{Fr}$ be geometric Frobenius. For a virtual parameter $U$ of $W_K\times\SL_2(\CC)$, use $\chi_U$ for its character on $W_K\times\mathrm{SU}(2)$. Write $\bar U$ for complex conjugation on this latter group, extended to the algebraic $\SL_2$ category (the irreducibles of $\mathrm{SU}(2)$ are self-conjugate). Weil representations need not be bounded in the following identity. For generic unitary $\Phi$ as in \eqref{eq:split}, $\bar\Phi\simeq\Phi^\vee$ by the exponent symmetry and boundedness of the tempered Weil parts. This also holds for $\psi_m\Phi$.
+
+\begin{theorem}[Signed logarithmic Gram identity]\label{thm:gram}
+For any finite collection of virtual parameters $U_i$ and integer $k\geq1$, put $t=q^{-k/2}$ and define the matrix
+\[
+ C_{ij}(k)=k[X^k]\log L(s,U_i\otimes\bar U_j),\qquad X=q^{-s}.
+\]
+The logarithm here is a formal power series with constant term zero. For $u\in\mathrm{SU}(2)$ with eigenvalues $e^{\pm ix(u)}$, one has
+\begin{equation}\label{eq:gram}
+ C_{ij}(k)=\int_I\int_{\mathrm{SU}(2)}
+ \frac{\chi_{U_i}(\mathrm{Fr}^k h,u)\overline{\chi_{U_j}(\mathrm{Fr}^k h,u)}}
+ {1-2t\cos x(u)+t^2}\,du\,dh .
+\end{equation}
+Both Haar measures are probability measures. In particular $C(k)$ is positive semidefinite. The coefficient matrices of the formal $L$-factor itself are positive semidefinite as well. This conclusion applies to mixed Adams orders $U_i=\psi_{m_i}\Phi_i$ and to signed integral combinations of such parameters.
+\end{theorem}
+\begin{proof}
+For $R\boxtimes\Sp_{d+1}$, the coefficient $k[X^k]\log L$ equals
+\[
+ t^d\tr(R(\mathrm{Fr}^k)|R^I)=t^d\int_I\tr R(\mathrm{Fr}^k h)\,dh.
+\]
+Indeed inertia averaging is the projection onto $R^I$, which is preserved by Frobenius. This equality is linear on the representation ring. The real character of $\Sp_{d+1}$ on $\mathrm{SU}(2)$ is $\chi_d(x)=\sin((d+1)x)/\sin x$, with the usual endpoint limits. The generating function
+\[
+ \sum_{d\geq0}t^d\chi_d(x)=\frac1{1-2t\cos x+t^2}
+\]
+converges uniformly since $|\chi_d|\leq d+1$ and $t<1$. Integrating against an irreducible character gives $t^d$ by character orthogonality. Applying this calculation to each summand of $U_i\otimes\bar U_j$ proves \eqref{eq:gram}; it applies linearly to signed multiplicities. The integrand is an outer product of character values times a strictly positive scalar. Finally exponentiate the logarithmic series entrywise. Every coefficient is a sum of Schur products of positive-semidefinite matrices, with nonnegative coefficients (and constant coefficient the all-ones matrix). The Schur product theorem proves the assertion. The same argument with multiplication over primes works for formal global Dirichlet coefficients. No convergence or continuation of a signed global product is implied by this last formal observation.
+\end{proof}
+
+\paragraph{Consequences and a correction of scope.} Even at ramified finite places every diagonal $k[X^k]\log L(s,D_m)$ is nonnegative. This does not assert that a virtual Euler factor has no zeros, or that arbitrary signed parameters unpaired with their conjugates have nonnegative coefficients. The character-square in \eqref{eq:gram} is essential. Nor does this extend a Dirichlet-coefficient positivity statement to archimedean gamma factors. This strengthens the positivity used in Sections 3--4, which was only required outside a finite exceptional set.
+
+\subsection{Comparison of Adams and ordinary kernels}
+Let $\Phi_i$ have dimension at most $n$, with torus weight decomposition $\Phi_i|_{W_K\times T}=\sum_a V_{i,a}z^a$, where $|a|\leq n-1$ and the $V_{i,a}$ are actual Weil modules (zero modules are permitted). For common Adams order $m\geq1$ define
+\[
+ f_{i,a}^{(m,k)}(h)=\tr V_{i,a}((\mathrm{Fr}^k h)^m),\qquad
+ G_m(k)_{ij}=\int_I\sum_a f_{i,a}^{(m,k)}(h)\overline{f_{j,a}^{(m,k)}(h)}\,dh.
+\]
+Let $C_m(k)$ be the matrix in Theorem \ref{thm:gram} for $U_i=\psi_m\Phi_i$. We use $A\preceq B$ to mean that $B-A$ is positive semidefinite.
+
+\begin{theorem}[Weight-space bounds]\label{thm:weights}
+For $m\geq2$, put $\delta_m=(q^k-1)q^{-mk/2}/(1-q^{-mk/2})$. Then
+\begin{equation}\label{eq:weights}
+ (1-\delta_m)G_m(k)\preceq C_m(k)\preceq (1+\delta_m)G_m(k),
+ \qquad 0<\delta_m\leq q^{-(m-2)k/2}.
+\end{equation}
+For $m=1$, uniformly in $q,k$,
+\begin{equation}\label{eq:ordinaryweights}
+ c_nG_1(k)\preceq C_1(k)\preceq c_*G_1(k),\qquad
+ c_n=\frac{1-\cos(\pi/(n+1))}{4},\quad c_*=\frac{2}{(1-2^{-1/2})^2}.
+\end{equation}
+For a fixed finite collection let $H$ be the common inertia quotient through which all $\Phi_i|_I$ factor, and $e$ the order of conjugation by $\mathrm{Fr}$ on $H$. If $m\geq2$ and $(m,|H|e)=1$, then
+\begin{equation}\label{eq:compare}
+ G_m(k)=G_1(mk),\qquad C_m(k)\preceq 2c_n^{-1} C_1(mk).
+\end{equation}
+For arbitrary $m\geq2$ the second inequality holds with the extra factor $|H|$ on the right.
+\end{theorem}
+\begin{proof}
+By the Weyl integration formula, the normalized circle density in \eqref{eq:gram} is
+\[
+ w(t,x)=\frac{1-\cos 2x}{1-2t\cos x+t^2},\qquad 0\leq x<2\pi,
+\]
+with respect to $dx/(2\pi)$. The Fourier expansion of $(1-2t\cos x+t^2)^{-1}$ has coefficients $t^{|r|}/(1-t^2)$. Multiplication by $1-\cos 2x$ gives the coefficients of $w$: $1$ at $r=0$, $t/2$ at $r=\pm1$, and $(t^{|r|}-t^{|r|-2})/2$ for $|r|\geq2$. In the integrand of \eqref{eq:gram}, $\chi_{\psi_m\Phi_i}(\mathrm{Fr}^k h,u)=\sum_a f_{i,a}^{(m,k)}(h)e^{imax}$. Thus the pushforward density for $\varphi=mx$ modulo $2\pi$ when $m\geq2$ is
+\[
+ w_m(\varphi)=1-(q^k-1)\sum_{\ell\geq1}q^{-mk\ell/2}\cos(\ell\varphi).
+\]
+Its difference from $1$ has absolute value at most $\delta_m$. Since $1-q^{-mk/2}\geq1-q^{-k}$, the bound on $\delta_m$ follows. Integrating squared character combinations and using Parseval gives \eqref{eq:weights}. In the boundary case $m=2$, $\delta_2=1$ and the exact density is
+\[
+ w_2(\varphi)=\frac{(1+q^{-k})(1-\cos\varphi)}{1-2q^{-k}\cos\varphi+q^{-2k}}.
+\]
+It is strictly positive almost everywhere; its zero at $\varphi=0$ does not annihilate a nonzero finite trigonometric polynomial. For $m\geq3$ the lower factor in \eqref{eq:weights} is at least $1-2^{-1/2}$.
+
+For $m=1$, $w(t,x)\geq(1-\cos2x)/4$ and $w(t,x)\leq c_*$. For a polynomial $P(x)=\sum_{|a|\leq n-1}b_a e^{iax}$, the quadratic form of $1-\cos 2x$ splits into even and odd weight chains of lengths at most $n$. The chain of length $r$ has matrix with diagonal $1$ and adjacent entries $-1/2$; its least eigenvalue is $1-\cos(\pi/(r+1))$, as follows by substituting the sine eigenvectors. This proves \eqref{eq:ordinaryweights}, including the lower bound for arbitrary linear combinations and after integration over $I$.
+
+For the final claim take $H=I/J$ with $J$ the intersection of inertia kernels, a subgroup invariant under Frobenius. In the finite semidirect product $H\rtimes\mathbb Z/e\mathbb Z$, the power map $g\mapsto g^m$ is a permutation if $(m,|H|e)=1$ (an inverse is a power with exponent inverse modulo $|H|e$). It maps the coset of $\mathrm{Fr}^k$ bijectively onto that of $\mathrm{Fr}^{mk}$. The $H$ component of the product is computed by the same conjugation rule as in $W_K/J$; the actual Frobenius exponent is $mk$, not its residue modulo $e$. Hence averaging the squared weight-space combinations over the first coset gives precisely $G_1(mk)$. For general $m$ each image point has at most $|H|$ preimages, giving $G_m(k)\preceq |H|G_1(mk)$. Apply \eqref{eq:weights} and \eqref{eq:ordinaryweights} at $mk$.
+\end{proof}
+
+For a fixed finite collection of global representations, choose unbounded $m$ coprime to the finitely many $|H|e$ at their ramified finite places. Outside those places $H$ is trivial and all weights are zero. Then \eqref{eq:compare} holds everywhere finite with the same constant. This gives a direct positive comparison with ordinary Rankin--Selberg coefficients without higher transfers, but at the prime power $q^{mk}$, not $q^k$. In the diagonal logarithmic series, comparison with the convergent ordinary series (and the factor $m$ from the change of denominator $k$ to $mk$) gives convergence for $\re s>m$. It does not give a sublinear boundary. In particular, positivity alone does not remove the scaling obstruction.
+
+\section{A density bound detecting ramified full exponents}\label{sec:density}
+The preceding lower Gram estimate can nevertheless be used with genuine automorphic $L$-functions to detect complementary series invisible in the standard local Euler factor. This application does not require Adams functoriality, nor any signed global analytic estimates.
+
+Fix a number field $F$, rank $n\geq2$ and finite place $v$ of residue cardinality $q$. Use the family $\mathfrak F_n$ of \cite{pt}: unitary cuspidal representations with central character trivial on the diagonally embedded positive reals, so that the analytic-conductor-bounded families are finite. Let $\mathcal S\subset\mathfrak F_n$ be a finite set of distinct representations of analytic conductor at most $Q$, where $Q\geq2$. Let $\rho$ be a fixed irreducible smooth representation of $I_v$ (necessarily finite image and unitarizable). For $0<\theta<1/2$ write $\mathcal S_\rho(\theta)$ for the representations $\pi\in\mathcal S$ having a summand $\nu^{-b}R\boxtimes\Sp_d$ in $\Phi_{\pi,v}$, with $b\geq\theta$, $R$ irreducible bounded Weil representation, and $\rho$ occurring in $R|_{I_v}$. By the symmetry in \eqref{eq:split}, a full local exponent at least $\theta$ is detected by at least one such constituent. The definition does not require a common complete inertial type or a common Frobenius phase.
+
+\begin{theorem}[Density per extremal inertia constituent]\label{thm:density}
+With the hypotheses just stated, for every $\varepsilon>0$,
+\begin{equation}\label{eq:density}
+ |\mathcal S_\rho(\theta)|\ll_{n,F,v,\varepsilon}
+ Q^{\frac{2n(1-2\theta)}{\max\{1,4\theta\}}+\varepsilon}.
+\end{equation}
+The constant is independent of $\rho$ and $\theta$ in the indicated range. More precisely, putting $M=|\mathcal S_\rho(\theta)|$ and, for $M>0$,
+\[
+ R_*=\max\left(2,\max_{\pi,\pi'\in\mathcal S_\rho(\theta)}\mathfrak C_{\pi\times\tilde\pi'}\right),
+\]
+where $\mathfrak C$ is the ordinary analytic conductor, one has
+\begin{equation}\label{eq:densitypair}
+ M\ll_{n,F,v,\varepsilon} Q^\varepsilon
+ R_*^{\frac{1-2\theta}{\max\{1,4\theta\}}}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Work only with the subfamily $\mathcal T=\mathcal S_\rho(\theta)$, and suppose $M>0$. We give the three ingredients in detail.
+
+\emph{(i) Ordinary automorphic upper estimate.} Denote the ordinary Rankin--Selberg coefficient matrix by $A(\mathfrak a)=(\lambda_{\pi\times\tilde\pi'}(\mathfrak a))_{\pi,\pi'\in\mathcal T}$. By Theorem \ref{thm:gram}, or \cite[Lemma 4.6 and Proposition 4.7]{pt}, these matrices are positive semidefinite, and
+\[
+ 0\preceq C_1(k)/k\preceq A(\mathfrak p^k),\qquad \mathfrak p=\mathfrak p_v.
+\]
+The latter follows from the term linear in the logarithm in the formal exponential; all other terms are positive semidefinite. Let $\phi\geq0$ be a fixed smooth function supported in $[-2,2]$ with $\phi(0)=1$. With $x=q^k$, the matrix $A(\mathfrak p^k)$ is dominated by $B(x)=\sum_{\mathfrak a}\phi(\log(\mathrm N\mathfrak a/x))A(\mathfrak a)$. For clarity, the analytic inputs are the ordinary Rankin--Selberg continuation, simple pole at $s=1$ only for $\pi=\pi'$ in the normalized family, and \cite[Section 3.2, Lemmas 3.1 and 5.2]{pt}. In particular $\operatorname{Res}_{s=1} L(s,\pi\times\tilde\pi)\ll_{n,F,\eta}Q^\eta$ for any $\eta>0$, by their (3.12) at $s=1$ and (3.10). Their contour proof of Lemma 5.2, with no coprimality condition and $T=1$, applies using $R_*$ in place of the upper bound $O_{n,F}(Q^{2n})$ for the pairwise conductor. Explicitly, Mellin inversion uses $\widehat\phi(s)=\int\phi(y)e^{sy}\,dy$, rapidly decreasing on fixed vertical lines. Shift to a sufficiently small positive real part and apply (3.12), or shift to $\re s=-a$, $a>0$, and apply (3.13); (3.10) bounds the conductor at height $t$ by a constant times $R_*(3+|t|)^{[F:\mathbb Q]n^2}$. The possible pole crossed is only the diagonal one at $1$. Since $R_*\ll_{n,F}Q^{2n}$, the resulting uniform entrywise errors are respectively $O_{n,F,\eta}(Q^\eta R_*^{1/2})$ and $O_{n,F,a,\eta}(Q^\eta x^{-a}R_*^{1/2+a})$. The first estimate is used only when $x\ll_{n,F,v}Q^{4n+2}$, so that the small positive shift contributes at most $Q^\eta$ after rescaling the auxiliary exponent. Alternatively, Lemma 5.2 directly gives the same estimates with $Q^{2n}$ in place of $R_*$, sufficient for \eqref{eq:density}. Thus the diagonal main term has operator norm $O(Q^\eta x)$ and the error norm is at most $M$ times its largest entry. We obtain
+\begin{align}
+ \|C_1(k)\|_{\rm op}&\ll_{n,F,v,\eta} kQ^\eta(x+MR_*^{1/2}),\label{eq:op1}\\
+ \|C_1(k)\|_{\rm op}&\ll_{n,F,a,\eta} kQ^\eta(x+Mx^{-a}R_*^{1/2+a}).\label{eq:op2}
+\end{align}
+The estimates concern actual $L(s,\pi\times\tilde\pi')$, not virtual factors. The family count $M\ll_{n,F,\eta}Q^{2n+\eta}$ is \cite[Corollary 1.9]{pt}, first proved by Brumley--Thorner--Zaman as credited there.
+
+\emph{(ii) A bounded-rank projection.} Let $P_\rho$ be orthogonal projection in $L^2(I_v)$ onto the coefficient space of $\rho$, of dimension $d_\rho^2$, $d_\rho=\dim\rho\leq n$. For the ordinary weights put
+\[
+ H_\rho(k)_{ij}=\sum_a\langle P_\rho f_{i,a}^{(1,k)},P_\rho f_{j,a}^{(1,k)}\rangle,
+\]
+using the inner product linear in the first argument. The rank is at most $(2n-1)d_\rho^2$ and $0\preceq H_\rho(k)\preceq G_1(k)\preceq c_n^{-1}C_1(k)$ by orthogonal projection and \eqref{eq:ordinaryweights}. Hence
+\begin{equation}\label{eq:traceupper}
+ \tr H_\rho(k)\leq (2n-1)n^2 c_n^{-1}\|C_1(k)\|_{\rm op}.
+\end{equation}
+Frobenius permutes inertia isomorphism classes occurring in any $W_K$-module. The orbit length $f$ of $\rho$ is at most $n$, because $\rho$ occurs in an $n$-dimensional parameter and every orbit element then occurs. For $k=f\ell$, the trace function $P_\rho f_{i,a}^{(1,k)}$ is exactly the trace of $\mathrm{Fr}^{k}h$ on the $\rho$-isotypic subspace $V_{i,a}[\rho]$. Indeed only the diagonal isotypic blocks fixed by $\mathrm{Fr}^{k}$ can contribute to the full trace, and matrix coefficients of distinct irreducibles are orthogonal. Evaluation at $h=1$ in the coefficient space satisfies
+\[
+ |g(1)|^2\leq d_\rho^2\|g\|_{L^2(I_v)}^2
+\]
+by Schur orthogonality: the sum of squared values at $1$ of the orthonormal basis $\sqrt{d_\rho}\rho_{ab}$ is $d_\rho^2$.
+
+\emph{(iii) Lower estimate and optimization.} For each $\pi_i\in\mathcal T$, choose a weight $a$ of one of its negative-twist summands in the definition of $\mathcal T$. On the $\rho$-isotypic subspace of that summand, $\mathrm{Fr}^f$ has eigenvalues of absolute value $q^{fb}$ with $b\geq\theta$: the bounded Weil part is unitarizable and the real twist is $\nu^{-b}$. Thus in the entire $V_{i,a}[\rho]$ the list of eigenvalues of $\mathrm{Fr}^f$ has length at most $n$ and contains one of modulus at least $q^{f\theta}$. Its $\ell$th power sum is $(P_\rho f_{i,a}^{(1,f\ell)})(1)$. The S\'os--Tur\'an power sum estimate in the form of \cite[Proposition 6.1]{pt} implies that for every integer $L\geq1$ there is an $\ell\in[L+1,L+n]$ with absolute power sum at least $c'_n(L+1)^{-n}q^{f\ell\theta}$. This does not assume any alignment of Frobenius phases. In particular, for any $X\geq2$, set $L=\max(1,\lceil\log X/(f\log q)\rceil)$. Then $X\leq q^{f\ell}\leq q^{n(n+1)}X$ for these $\ell$ and evaluation plus the power sum inequality gives
+\begin{equation}\label{eq:lowertrace}
+ \sum_{\ell=L+1}^{L+n}\tr H_\rho(f\ell)\gg_{n,v}\frac{M X^{2\theta}}{(1+\log X)^{2n}}.
+\end{equation}
+Combining \eqref{eq:traceupper}--\eqref{eq:lowertrace} proves, for polynomially bounded $X$ in $Q$ (absorbing the logarithmic factors into $Q^\eta$ after reducing auxiliary exponents),
+\begin{align*}
+ M X^{2\theta}&\ll_{n,F,v,\eta} Q^\eta(X+MR_*^{1/2}),\\
+ M X^{2\theta}&\ll_{n,F,v,a,\eta} Q^\eta(X+MX^{-a}R_*^{1/2+a}).
+\end{align*}
+If $\theta\geq1/4$, take $X=\max(2,MR_*^{1/2})$. Then $M^{2\theta}\ll Q^\eta R_*^{(1-2\theta)/2}$, yielding \eqref{eq:densitypair} after rescaling $\eta$ (uniformly since $2\theta\geq1/2$). If $0<\theta\leq1/4$, take $X=R_*Q^\delta$ for $\delta>0$, and $a$ so large that $a\delta>2n+2$. The family count ensures $MX^{-a}R_*^{1/2+a}\ll X$. We conclude $M\ll Q^{\eta+\delta(1-2\theta)}R_*^{1-2\theta}$. Choose $\eta,\delta$ small relative to $\varepsilon$. This proves \eqref{eq:densitypair} with the stated uniformities. Using (3.10) of \cite{pt} gives \eqref{eq:density}.
+\end{proof}
+
+\begin{corollary}[Full exponent within a fixed inertial type]\label{cor:fulltype}
+In any family as above whose local parameters share a fixed full inertia representation $\tau=\Phi_{\pi,v}|_{I_v}$, the number with $\theta(\pi_v)\geq\theta$ satisfies \eqref{eq:density}. More generally, if every exceptional representation has a negative-twist block detected by at least one of $B$ specified inertia irreducibles, the bound is $B$ times the right side of \eqref{eq:density}.
+\end{corollary}
+\begin{proof}
+A fixed $n$-dimensional inertia representation has at most $n$ distinct irreducibles. Use the union bound over these, or over the specified $B$ constituents.
+\end{proof}
+
+\paragraph{Scope and comparison.} Theorem \ref{thm:density} has the same conductor exponent as Pascadi--Thorner \cite[Theorem 1.8]{pt} at fixed $v$, but a different counted set. Their theorem detects the largest root of the \emph{standard} local $L$-factor (including zero-padded roots at ramified primes). An extreme twist of an inertia-nontrivial Weil block can be completely absent from that factor. For instance $\nu^{-b}\chi\oplus\nu^{b}\chi$ for a ramified unitary Weil character $\chi$ and $0<b<1/2$ is a local complementary-series parameter with standard factor $1$. Its full exponent is $b$. This is a local illustration only, not a claim of a globally cuspidal non-tempered example. The inertia projection handles higher-dimensional inertia types, not just scalar ramified twists. The ordinary analytic estimates, family count, and power sum estimate are entirely from existing work, principally \cite{pt}; the additional step is the bounded-rank coefficient-space projection detecting the full real exponent. Unlike the cited density theorem, the new bound is not uniform over an unrestricted union of arbitrarily many inertia types; it holds per specified irreducible, or for a controlled union. No priority claim is made.
+
+\paragraph{Limit of the argument for the exact conjecture.} The positive kernel and projection resolve the local sign and ramification difficulties in this family test. They do not resolve the individual problem. For a single fixed representation, the actual smoothed Rankin--Selberg matrix has a positive diagonal residue term of size $x$. Orthogonality of distinct cusp forms does not cancel that term. The upper bound for the isolated prime-power coefficient is consequently still of order $x$ up to small powers and logarithms; a subpower estimate for the projected prime-power Gram norm along suitable growing blocks would exclude a positive twist. This estimate is not proved by the smoothing argument. Nor does the family bound imply that the set is empty for a fixed conductor. A next analytic question is whether the \emph{sparse prime-power} Gram norm itself, rather than the norm of a sum over all ideals of size $x$, admits a stronger bound via local spectral projections or a trace formula. Such a bound must be obtained from actual cuspidal representations, not by positing the desired temperedness or arbitrary higher transfers. No improved universal numerical exponent and no archimedean analogue of the new density theorem are asserted.
+
 \section{Hook compression and sufficient automorphic input}
 For an $n$-dimensional space $V$, a useful feature is that the Adams operation has the hook expansion
 \begin{equation}\label{eq:hook}
@@ -268,14 +419,14 @@ First, at unramified places the desired sparse series is exactly a rescaled subs
 
 Second, cyclic base change at an unramified place of residue degree $f$ raises $\alpha_i$ to $\alpha_i^f$ but changes $q$ to $q^f$. The normalized real exponent is unchanged, since $\log_{q^f}|\alpha_i^f|=\log_q|\alpha_i|$. Repeated base change therefore does not implement the needed Adams operation at fixed norm.
 
-Third, even controlling all incomplete products outside $S$ would not settle the exact all-place problem without further information about the omitted factors. The extreme local pole theorem addresses this issue for the proposed completion, but does not guarantee that this completion has the required continuation. For example, at a purely local level one may have complementary-series data with exponents $\pm t$ at one omitted place; no calculation involving only the other places sees this alteration. This is not an automorphic counterexample. Likewise, virtual local factors can have zeros, so directly applying ordinary positivity to every factor of \eqref{eq:completion} would be wrong. The proof of Theorem \ref{thm:global} specifically avoids that error.
+Third, even controlling all incomplete products outside $S$ would not settle the exact all-place problem without further information about the omitted factors. The extreme local pole theorem addresses this issue for the proposed completion, but does not guarantee that this completion has the required continuation. For example, at a purely local level one may have complementary-series data with exponents $\pm t$ at one omitted place; no calculation involving only the other places sees this alteration. This is not an automorphic counterexample. Likewise, virtual local factors can have zeros; the finite-place logarithmic Gram identity in Theorem \ref{thm:gram} gives positivity despite these zeros, but does not control the archimedean gamma factors or establish global continuation. The proof of Theorem \ref{thm:global} specifically avoids assuming continuation or nonvanishing of arbitrary signed products.
 
 \section{Relation to prior work and remaining task}
-For $m=1$, the existence of the local extreme pole is precisely M\"uller--Speh \cite[Lemma 3.1]{ms}; their equation (3.1) also gives the symmetry of the real exponents with identical square-integrable blocks. Their Proposition 3.3 uses twisted Rankin--Selberg nonvanishing to turn this local pole into an all-place bound. The extension in Theorem \ref{thm:local} is to signed Adams parameters, with the squared-norm formula preventing cancellation. The periodic finite-factor step of Theorem \ref{thm:isolated} uses the known method in \cite[Proposition 2.1]{fprs}; the archimedean pole-count step uses the growing angular-weight separation specific to Adams operations. Langlands' tensor-power implication is classical; see Sarnak \cite{sarnak}. If arbitrary compatible tensor powers are available as sums of unitary cuspidal representations, a fixed upper bound on their local exponents forces the original exponent to vanish. More recently Getz, Hahn and Yao \cite{ghy}, especially Theorem 4.2 of their arXiv version, prove a conditional deduction at unramified finite places from weak Rankin--Selberg transfers of isobaric unitary type, and obtain such transfers from expected triple-product analytic properties. They also consider stable automorphy (signed differences). Their Theorem 4.2 uses the uniform bound for actual unramified eigenvalues of IU-type transfers; Definition 5.1 and Theorem 5.3 treat stable automorphy, not the required pole count for the genuine completed Adams products. The local signed-support observation above is the same elementary exponent-amplification mechanism in a virtual setting. The present note does not prove the required transfer hypotheses. Its proposed contribution is the positive extreme-pole formula at all places, the exact all-place boundary formula, and the separated-maximum pole-count theorem. The ingredients (Adams operations, character orthogonality, Landau's lemma, and local Langlands factors) are standard. A targeted literature search did not locate these exact combined statements; no priority claim is made. This revision has received an additional same-assistant skeptical proof audit, not an independent specialist review.
+For $m=1$, the existence of the local extreme pole is precisely M\"uller--Speh \cite[Lemma 3.1]{ms}; their equation (3.1) also gives the symmetry of the real exponents with identical square-integrable blocks. Their Proposition 3.3 uses twisted Rankin--Selberg nonvanishing to turn this local pole into an all-place bound. The extension in Theorem \ref{thm:local} is to signed Adams parameters, with the squared-norm formula preventing cancellation. The periodic finite-factor step of Theorem \ref{thm:isolated} uses the known method in \cite[Proposition 2.1]{fprs}; the archimedean pole-count step uses the growing angular-weight separation specific to Adams operations. Langlands' tensor-power implication is classical; see Sarnak \cite{sarnak}. If arbitrary compatible tensor powers are available as sums of unitary cuspidal representations, a fixed upper bound on their local exponents forces the original exponent to vanish. More recently Getz, Hahn and Yao \cite{ghy}, especially Theorem 4.2 of their arXiv version, prove a conditional deduction at unramified finite places from weak Rankin--Selberg transfers of isobaric unitary type, and obtain such transfers from expected triple-product analytic properties. They also consider stable automorphy (signed differences). Their Theorem 4.2 uses the uniform bound for actual unramified eigenvalues of IU-type transfers; Definition 5.1 and Theorem 5.3 treat stable automorphy, not the required pole count for the genuine completed Adams products. The local signed-support observation above is the same elementary exponent-amplification mechanism in a virtual setting. The present note does not prove the required transfer hypotheses. Its proposed contributions are the positive extreme-pole formula at all places, the exact all-place boundary formula, the separated-maximum pole-count theorem, and the finite signed Gram identity and inertia-projected density theorem in Sections \ref{sec:psd}--\ref{sec:density}. The ingredients (Adams operations, character orthogonality, Landau's lemma, and local Langlands factors) are standard. A targeted literature search did not locate these exact combined statements; no priority claim is made. This revision has received an additional same-assistant skeptical proof audit, not an independent specialist review.
 
-The density approach is different. Lichtman--Pascadi \cite{lp}, published online 15 October 2026, and Pascadi--Thorner \cite{pt}, arXiv revision 6 December 2026, give increasingly strong control of exceptional representations in families. In particular the latter improves density bounds at finite places, including ramification. Such estimates are not a proof of zero exceptional exponents for an individual fixed representation. The 2020 claim by Unterberger \cite{unter} concerns rank-two Maass forms; the general conjecture is still treated as open by this literature. We do not audit that preprint here.
+The density approach is different. Lichtman--Pascadi \cite{lp}, published online 15 October 2026, and Pascadi--Thorner \cite{pt}, arXiv revision 6 December 2026, give increasingly strong control of exceptional representations in families. In particular the latter improves density bounds for standard Euler-factor roots at finite places, including ramification. The present extension detects full exponents per specified inertia constituent, using their ordinary analytic estimates. These density results are not a proof of zero exceptional exponents for an individual fixed representation. The 2020 claim by Unterberger \cite{unter} concerns rank-two Maass forms; the general conjecture is still treated as open by this literature. We do not audit that preprint here.
 
-\paragraph{Exact remaining gap.} For an arbitrary $\pi$, prove holomorphy of the specific $\A_{m_j}$ of \eqref{eq:completion} on $\re s>b_j$ for an unbounded sequence $m_j$, with $b_j=o(m_j)$. At finite unramified places this requires beating the linear-scale bound for the prime-power filtered positive series; at ramified and infinite places it requires the actual virtual local completion, not an arbitrarily chosen completion. The alternative from Corollary \ref{cor:count} is to establish a sublinear incomplete boundary even with varying exceptional sets, and a sublinear count of poles in $\re s>1$ for the genuine completed products. A possible next attack is to obtain such estimates for signed hook-pair products directly, without proving separate transfers. The polynomial-size hook presentation makes this a precise target, but provides no estimates by itself. The isolated-exception theorem shows why merely obtaining meromorphic continuation cannot close this route. No new unconditional numerical improvement of the Ramanujan exponent, no full proof, and no prize claim follows from this note.
+\paragraph{Exact remaining gap.} For an arbitrary $\pi$, prove holomorphy of the specific $\A_{m_j}$ of \eqref{eq:completion} on $\re s>b_j$ for an unbounded sequence $m_j$, with $b_j=o(m_j)$. At finite unramified places this requires beating the linear-scale bound for the prime-power filtered positive series; at ramified and infinite places it requires the actual virtual local completion, not an arbitrarily chosen completion. The alternative from Corollary \ref{cor:count} is to establish a sublinear incomplete boundary even with varying exceptional sets, and a sublinear count of poles in $\re s>1$ for the genuine completed products. The new finite-place Gram comparison gives positive tests but controls them at rescaled prime-power lengths. A distinct next attack is to bound sparse projected prime-power norms for actual cuspidal representations, avoiding the diagonal residue main term of the broad smoothing estimate. The polynomial-size hook presentation and positivity alone provide no such bound. The isolated-exception theorem shows why merely obtaining meromorphic continuation cannot close this route. No new unconditional numerical improvement of the Ramanujan exponent, no full proof, and no prize claim follows from this note.
 
 \paragraph{AI assistance.} OpenAI ChatGPT (normal Chat) substantially assisted with the research strategy, derivations, proof checking, literature search, writing, and subsequent skeptical revision of this note. The two email addresses above are contact bylines only. No external submission or publication was made.
 

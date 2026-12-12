@@ -6,11 +6,11 @@
 
 The local calculation tests for nontemperedness using conductor and archimedean data. The revised paper shows how conductor-matched cyclic twists can still have different zero and pole counts. A global estimate forcing temperedness remains open.
 
-## First working paper
+## Local poles and positive kernels
 
-[Read the working paper (PDF, 12 pages)](ramanujan-adams-poles.pdf) · [LaTeX source](ramanujan-adams-poles.tex)
+[Read the working paper (PDF, 17 pages)](ramanujan-adams-poles.pdf) · [LaTeX source](ramanujan-adams-poles.tex)
 
-The paper studies the extreme poles of local factors formed with Adams operations. Its global criterion identifies an analytic bound still required to prove temperedness.
+The paper studies the extreme poles of local factors formed with Adams operations. The extension detects ramified exponents using positive kernels and gives a density bound. Its global criterion identifies an analytic bound still required to prove temperedness.
 
 These are partial results. The general conjecture remains unresolved by this work. The papers were developed with substantial AI assistance and have not undergone independent peer review. No priority claim is made.
 
