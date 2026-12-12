@@ -8,9 +8,9 @@ The local calculation tests for nontemperedness using conductor and archimedean 
 
 ## Local poles and positive kernels
 
-[Read the working paper (PDF, 24 pages)](ramanujan-adams-poles.pdf) · [LaTeX source](ramanujan-adams-poles.tex)
+[Read the working paper (PDF, 33 pages)](ramanujan-adams-poles.pdf) · [LaTeX source](ramanujan-adams-poles.tex)
 
-The paper studies the extreme poles of local factors formed with Adams operations. The extension detects ramified exponents using positive kernels and gives a density bound. For compact inner forms, the paper derives a sparse moment bound and identifies a range in which only the identity contributes to the trace. An individual estimate establishing temperedness is still missing.
+The paper studies the extreme poles of local factors formed with Adams operations. The extension detects ramified exponents using positive kernels and gives a density bound. For compact inner forms, the paper derives a sparse moment bound and identifies a range in which only the identity contributes to the trace. For specified division algebras over the rationals, the paper determines the exponential growth of the absolute orbital sum. A signed estimate establishing individual temperedness is still missing.
 
 These are partial results. The general conjecture remains unresolved by this work. The papers were developed with substantial AI assistance and have not undergone independent peer review. No priority claim is made.
 
